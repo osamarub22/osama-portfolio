@@ -98,6 +98,22 @@ const introDone = () => {
 };
 let heroIn: gsap.core.Timeline | null = null;
 
+/* the diagonal seam of the hero frame sweeps in from the right edge to its resting position */
+const seamReveal = () => {
+  const frame = $('#split')!;
+  const line = $('#seam-line') as unknown as SVGLineElement;
+  const rest = { t: 62, b: 50 };
+  const o = { t: 100, b: 100 };
+  const apply = () => {
+    frame.style.setProperty('--t', String(o.t));
+    frame.style.setProperty('--b', String(o.b));
+    line.setAttribute('x1', String(o.t));
+    line.setAttribute('x2', String(o.b));
+  };
+  apply();
+  return gsap.to(o, { t: rest.t, b: rest.b, duration: 1.6, ease: 'expo.out', onUpdate: apply });
+};
+
 /* ───────── Everything that needs fonts/layout ───────── */
 const start = () => {
   /* hero headline split (played after the intro) */
@@ -114,9 +130,8 @@ const start = () => {
         heroIn!
           .from(self.chars, { yPercent: 115, duration: 1, stagger: 0.03, ease: 'expo.out' }, 0)
           .from($$('[data-hero-fade]'), { opacity: 0, y: 28, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, 0.3)
-          .from('#egg', { scale: 0.86, opacity: 0, duration: 1.3, ease: 'expo.out' }, 0.1)
-          .from('.half.a', { x: -34, y: 24, duration: 1.4, ease: 'expo.out' }, 0.2)
-          .from('.half.b', { x: 34, y: -24, duration: 1.4, ease: 'expo.out' }, 0.2)
+          .from('#split', { opacity: 0, y: 24, duration: 1, ease: 'power3.out' }, 0.1)
+          .add(seamReveal(), 0.25)
           .from('.tag', { opacity: 0, scale: 0.8, duration: 0.6, stagger: 0.15, ease: 'back.out(2)' }, 0.9);
         return heroIn!;
       },
@@ -212,8 +227,6 @@ const start = () => {
 
       /* hero scroll drift */
       gsap.to('.hero-copy', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-      gsap.to('.half.b', { x: 26, y: -22, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-      gsap.to('.half.a', { x: -10, y: 14, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
 
       /* banner parallax */
       gsap.fromTo('.banner-img img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.zay-banner', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -285,10 +298,6 @@ const start = () => {
       el.addEventListener('pointerleave', () => { mx(0); my(0); });
     });
 
-    /* hero portrait follows the pointer a little */
-    const a = gsap.quickTo('.half.a', 'rotation', { duration: 1.2, ease: 'power3' });
-    const b = gsap.quickTo('.half.b', 'rotation', { duration: 1.2, ease: 'power3' });
-    hero.addEventListener('pointermove', (e) => { const n = (e.clientX / innerWidth - 0.5) * 2; a(n * -1.2); b(n * 1.2); });
   }
 
   /* ───── video previews ───── */

@@ -9,9 +9,9 @@ const site = (await getEntry('site', 'main'))!.data.zaytouna;
 const reels = (await getCollection('reels')).sort((a, b) => a.data.order - b.data.order);
 const gallery = (await getCollection('gallery')).sort((a, b) => a.data.order - b.data.order);
 const projects = await getCollection('mediaProjects');
-const years = new Date().getFullYear() - site.sinceYear;
+const years = 2;
 const counters = [
-  { n: years, suffix: '+', label: 'Years producing', note: `since ${site.sinceYear}` },
+  { n: years, suffix: '+', label: 'Years producing' },
   { n: site.mediaRoles, suffix: '', label: 'Media roles', note: 'agency, in-house and freelance' },
   { n: reels.length, suffix: '', label: 'Reels showcased', note: 'below' },
   { n: gallery.length, suffix: '', label: 'Frames in the gallery', note: 'food, drink, product' },
@@ -137,7 +137,7 @@ const full = await Promise.all(gallery.map((g) => getImage({ src: g.data.image, 
             <li>
               <p class="count-n"><span data-count={c.n}>0</span>{c.suffix}</p>
               <p class="count-l">{c.label}</p>
-              <p class="mono count-note">{c.note}</p>
+              {c.note && <p class="mono count-note">{c.note}</p>}
             </li>
           ))}
         </ul>

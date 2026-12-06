@@ -4,42 +4,54 @@
     "title": "Reel 01",
     "videoUrl": "https://www.instagram.com/reel/Df5CHyqqBaP/",
     "order": 1,
-    "todo": "Add title, client and a thumbnail; Instagram provides none."
+    "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-01.jpg.",
+    "thumbnail": "../assets/reels/reel-01.jpg",
+    "thumbnailAlt": "Cover of Instagram reel 01"
   },
   {
     "id": "ig-02",
     "title": "Reel 02",
     "videoUrl": "https://www.instagram.com/reel/DbGdFKRsy4c/",
     "order": 2,
-    "todo": "Add title, client and a thumbnail; Instagram provides none."
+    "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-02.jpg.",
+    "thumbnail": "../assets/reels/reel-02.jpg",
+    "thumbnailAlt": "Cover of Instagram reel 02"
   },
   {
     "id": "ig-03",
     "title": "Reel 03",
     "videoUrl": "https://www.instagram.com/reel/Dd1tfLfgsdu/",
     "order": 3,
-    "todo": "Add title, client and a thumbnail; Instagram provides none."
+    "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-03.jpg.",
+    "thumbnail": "../assets/reels/reel-03.jpg",
+    "thumbnailAlt": "Cover of Instagram reel 03"
   },
   {
     "id": "ig-04",
     "title": "Reel 04",
     "videoUrl": "https://www.instagram.com/reel/DdZZygkCbS_/",
     "order": 4,
-    "todo": "Add title, client and a thumbnail; Instagram provides none."
+    "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-04.jpg.",
+    "thumbnail": "../assets/reels/reel-04.jpg",
+    "thumbnailAlt": "Cover of Instagram reel 04"
   },
   {
     "id": "ig-05",
     "title": "Reel 05",
     "videoUrl": "https://www.instagram.com/reel/Dds4AcTDdPb/",
     "order": 5,
-    "todo": "Add title, client and a thumbnail; Instagram provides none."
+    "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-05.jpg.",
+    "thumbnail": "../assets/reels/reel-05.jpg",
+    "thumbnailAlt": "Cover of Instagram reel 05"
   },
   {
     "id": "ig-06",
     "title": "Reel 06",
     "videoUrl": "https://www.instagram.com/p/DJM8PyhovtL/",
     "order": 6,
-    "todo": "Add title, client and a thumbnail; Instagram provides none."
+    "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-06.jpg.",
+    "thumbnail": "../assets/reels/reel-06.jpg",
+    "thumbnailAlt": "Cover of Instagram reel 06"
   },
   {
     "id": "alrayyan-tower",

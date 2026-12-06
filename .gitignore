@@ -2,7 +2,7 @@ node_modules/
 dist/
 .netlify/
 .astro/
-assets/
+/assets/
 .env
 .env.*
 *.log

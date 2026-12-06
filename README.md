@@ -83,15 +83,20 @@ Add to `src/content/mediaProjects.json` with `title`, `client`, `role`, `descrip
 
 ## Design system in one paragraph
 
-Shared base typeface **Schibsted Grotesk**, labels in **JetBrains Mono**. DS & AI: ink `#070b12`, cyan `#6fd3e8`, grid + node motifs. Zaytouna (palette from the brand sheet): charcoal `#181914`, olive `#828d54`, pale olive `#b5bd8a`, ivory `#f6f4eb`, film grain, Zaytouna display font (**currently Bodoni Moda as a stand-in — see below**). The hero portrait is split along the same diagonal as the Zaytouna symbol: one half per sector.
+One palette for the whole site, taken from the Zaytouna brand sheet: charcoal `#181914` (background), olive `#828d54`, pale olive `#b5bd8a` (accent), ivory `#f6f4eb` (text and the Accomplishments break). No blues. Headings, section titles, counters and the nav name use **Cormorant Garamond** (upright 500/600/700, self-hosted woff2 in `public/fonts/`, exposed as the `Zaytouna` font-family); body text is **Schibsted Grotesk**, labels **JetBrains Mono**, Arabic spans **Noto Sans Arabic**. The hero is one frame split by a single ivory diagonal: personal photo on the DS & AI side, production photo on the Zaytouna side.
 
-## Zaytouna font
+## Display font
 
-The font files were not in `assets/`. `public/fonts/zaytouna-display-*.woff2` are Bodoni Moda placeholders (OFL licence). To use the real font, convert it to woff2 (e.g. `pip install fonttools brotli && fonttools ttLib.woff2 compress Zaytouna.ttf`) and replace those files, keeping the names (or edit the `@font-face` blocks in `src/styles/global.css`). It is used only inside the Zaytouna sector.
+The Zaytouna wordmark in `Zaytouna JUMP CUT.pdf` is outlined (no font is embedded, `pdffonts` has nothing to list), and the brand sheet's own text is set in a grotesk, not in the wordmark face. By eye the wordmark is a bracketed, moderate-contrast serif in wide capitals with a Garamond-style A, so **Cormorant Garamond** (SIL OFL) is the closest free match; it is a match, not the original. If you have the real font, convert it to woff2 and swap the three `@font-face` blocks in `src/styles/global.css`.
+
+## Reel covers
+
+The six Instagram covers were fetched from each reel's public `og:image` and are committed as `src/assets/reels/reel-01.jpg … reel-06.jpg` (360 px wide, which is all Instagram serves). To replace one with a sharper image, drop `reel-0N.jpg` (or `.png`/`.webp`) into `assets/media/reel-covers/`; `npm run dev` and `npm run build` run `scripts/reel-covers.mjs` first and optimize it into `src/assets/reels/`. Commit the result, because `assets/` is git-ignored and Netlify never sees it.
 
 ## Tooling
 
 - `scripts/extract-logo.py` — extracts the Zaytouna symbol as SVG from the brand PDF.
+- `scripts/reel-covers.mjs` — optimizes reel covers from `assets/media/reel-covers/` (runs automatically before dev/build).
 - `scripts/prepare-assets.mjs` — web-sizes images and builds video loops from `./assets` (git-ignored).
 - `scripts/make-brand-files.mjs` — favicon, apple-touch icon and `og.png`.
 - `tests/shots.mjs` — screenshots every section at 1440 and 390 px, checks console + horizontal overflow.

@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import Icons from './Icons.astro';
+import onSet from '../assets/photos/osama-on-set.jpg';
 const p = (await getEntry('profile', 'main'))!.data;
 ---
 <section id="hero" class="hero" aria-labelledby="hero-title" data-zone="ds">
@@ -40,18 +41,17 @@ const p = (await getEntry('profile', 'main'))!.data;
       </div>
     </div>
     <div class="hero-visual" aria-hidden="false">
-      <div class="egg" id="egg">
-        <div class="half a">
-          <Picture src={p.portrait} alt={p.portraitAlt} formats={['avif', 'webp']} widths={[360, 540, 720]} sizes="(max-width: 900px) 70vw, 36vw" loading="eager" fetchpriority="high" />
-          <i class="tint"></i>
+      <div class="split" id="split">
+        <div class="pane pane-a">
+          <Picture src={p.portrait} alt={p.portraitAlt} formats={['avif', 'webp']} widths={[320, 480, 640]} sizes="(max-width: 900px) 56vw, 340px" loading="eager" fetchpriority="high" />
         </div>
-        <div class="half b" aria-hidden="true">
-          <Picture src={p.portrait} alt="" formats={['avif', 'webp']} widths={[360, 540, 720]} sizes="(max-width: 900px) 70vw, 36vw" loading="eager" />
-          <i class="tint"></i>
+        <div class="pane pane-b">
+          <Picture src={onSet} alt="Osama crouching behind a camera on a tripod, filming a tray of pastries between two softboxes" formats={['avif', 'webp']} widths={[320, 480, 640]} sizes="(max-width: 900px) 56vw, 340px" loading="eager" />
         </div>
+        <svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line id="seam-line" x1="62" y1="0" x2="50" y2="100" /></svg>
+        <span class="tag tag-ds mono">DS &amp; AI</span>
+        <span class="tag tag-zy mono">Zaytouna</span>
       </div>
-      <span class="tag tag-ds mono">DS & AI</span>
-      <span class="tag tag-zy mono">Zaytouna</span>
     </div>
   </div>
   <a class="scroll-hint mono" href="#about" aria-label="Scroll to About">Scroll</a>
