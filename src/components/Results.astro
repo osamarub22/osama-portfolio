@@ -5,7 +5,7 @@ const items = (await getEntry('site', 'main'))!.data.accomplishments;
 <section id="results" class="sec accomplishments light" aria-labelledby="res-title" data-zone="light">
   <div class="wrap">
     <p class="eyebrow mono"><b>06</b> Accomplishments</p>
-    <h2 id="res-title" class="h-lg" data-split="lines">Results, not adjectives.</h2>
+    <h2 id="res-title" class="h-lg" data-split="lines">Results, not adjectives<span class="dot">.</span></h2>
     <ul class="res-list">
       {items.map((a) => (
         <li class="res" data-reveal>

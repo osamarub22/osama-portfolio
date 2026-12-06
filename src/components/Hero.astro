@@ -10,7 +10,7 @@ const p = (await getEntry('profile', 'main'))!.data;
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <p class="eyebrow mono"><b>01</b> Introduction <span class="muted">· {p.location}</span></p>
-      <h1 id="hero-title" class="h-xl" data-split="chars">Osama<br />Abu Al Rub</h1>
+      <h1 id="hero-title" class="h-xl" data-split="chars">Osama<br />Abu Al Rub<span class="dot">.</span></h1>
       <p class="hero-roles h-md" data-hero-fade>
         <span class="muted">I work as a&nbsp;</span>
         <span class="sr">{p.roles.join(', ')}</span>
@@ -32,7 +32,7 @@ const p = (await getEntry('profile', 'main'))!.data;
         </a>
       </div>
       <div class="hero-links" data-hero-fade>
-        <a class="btn sm" href={p.cv} download data-magnetic><Icons name="download" /> Download CV</a>
+        <a class="btn sm solid" href={p.cv} download data-magnetic><Icons name="download" /> Download CV</a>
         <ul class="socials" aria-label="Social links">
           <li><a href={p.github} aria-label="GitHub" rel="noopener" target="_blank"><Icons name="github" /></a></li>
           <li><a href={p.linkedin} aria-label="LinkedIn" rel="noopener" target="_blank"><Icons name="linkedin" /></a></li>

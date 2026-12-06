@@ -21,7 +21,8 @@ Image paths are relative to the JSON file (e.g. `"../assets/gallery/my-photo.jpg
 |---|---|
 | `profile.json` | Name, roles, intro, About text, contact links, portrait |
 | `site.json` | Zaytouna intro, banner/side images, counter inputs, Accomplishments |
-| `experience.json`, `education.json`, `certifications.json`, `skills.json` | Section 03 and 04 |
+| `experience.json`, `education.json`, `skills.json` | Section 03 and 04 |
+| `certifications.json` | Kept but not rendered (the DP-900 shows in Accomplishments via `site.json`) |
 | `aiProjects.json` | DS & AI project grid + filter chips |
 | `mediaProjects.json` | “Clients & projects” in the Zaytouna sector |
 | `reels.json` | Pinned reels strip + lightbox player |
@@ -83,7 +84,7 @@ Add to `src/content/mediaProjects.json` with `title`, `client`, `role`, `descrip
 
 ## Design system in one paragraph
 
-One palette for the whole site, taken from the Zaytouna brand sheet: charcoal `#181914` (background), olive `#828d54`, pale olive `#b5bd8a` (accent), ivory `#f6f4eb` (text and the Accomplishments break). No blues. Headings, section titles, counters and the nav name use **Cormorant Garamond** (upright 500/600/700, self-hosted woff2 in `public/fonts/`, exposed as the `Zaytouna` font-family); body text is **Schibsted Grotesk**, labels **JetBrains Mono**, Arabic spans **Noto Sans Arabic**. The hero is one frame split by a single ivory diagonal: personal photo on the DS & AI side, production photo on the Zaytouna side.
+Two palettes. **Section 05 (Zaytouna)** uses the brand sheet: charcoal `#181914`, olive `#828d54`, pale olive `#b5bd8a`, ivory `#f6f4eb`. **Everything else** (nav, hero, about, education, DS & AI, accomplishments, contact, intro, cursor, lightbox) uses only Basalt `#1d1e1b`, Limestone `#eee9e0`, Sandstone `#d9cdbb` and Petra Oxide `#a8461f` (tokens `--basalt/--limestone/--sandstone/--oxide` in `src/styles/global.css`). Oxide is signal only: kicker rule, the dot after main headings, the active nav underline, the one primary CTA, the active filter chip, key figures on the light section. Oxide on Basalt is 2.84:1, so it is never used as small text on dark. Scrolling into and out of Zaytouna is animated with ScrollTrigger (`.zone-in`, `.zone-out`, section background). Headings, counters and the nav name use **Cormorant Garamond** (upright 500/600/700, exposed as the `Zaytouna` font-family); body text is **Schibsted Grotesk**, labels **JetBrains Mono**, Arabic spans **Noto Sans Arabic**. The hero is one frame split by a single diagonal: personal photo on the DS & AI side, production photo on the Zaytouna side.
 
 ## Display font
 

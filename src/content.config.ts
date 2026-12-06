@@ -25,7 +25,6 @@ const profile = defineCollection({
       cv: z.string(),
       intro: z.string(),
       about: z.array(z.string()),
-      availability: z.string().optional(),
       languages: z.array(z.string()),
       portrait: image(),
       portraitAlt: z.string(),

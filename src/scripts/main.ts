@@ -206,6 +206,11 @@ const start = () => {
       );
 
       /* timeline progress + items */
+      /* basalt → charcoal when Zaytouna scrolls in, charcoal → limestone when it scrolls out */
+      gsap.fromTo('#production', { backgroundColor: '#1d1e1b' }, { backgroundColor: '#181914', ease: 'none', scrollTrigger: { trigger: '#production', start: 'top bottom', end: 'top 30%', scrub: true } });
+      gsap.fromTo('.zone-in', { opacity: 1 }, { opacity: 0, ease: 'none', scrollTrigger: { trigger: '#production', start: 'top bottom', end: 'top 15%', scrub: true } });
+      gsap.fromTo('.zone-out', { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: '.zone-out', start: 'top bottom', end: 'bottom 70%', scrub: true } });
+
       gsap.to('.tl-line i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#timeline', start: 'top 70%', end: 'bottom 70%', scrub: true } });
       $$('.tl-item').forEach((el) =>
         gsap.from(el, { opacity: 0, x: mobile ? 0 : 30, y: mobile ? 20 : 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }),

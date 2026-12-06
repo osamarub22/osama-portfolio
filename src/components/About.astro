@@ -11,14 +11,13 @@ const p = (await getEntry('profile', 'main'))!.data;
     </figure>
     <div class="about-copy">
       <p class="eyebrow mono"><b>02</b> About</p>
-      <h2 id="about-title" class="h-lg" data-split="lines">Data by training, storyteller by habit.</h2>
+      <h2 id="about-title" class="h-lg" data-split="lines">Data by training, storyteller by habit<span class="dot">.</span></h2>
       <div class="prose" data-stagger>
         {p.about.map((t) => <p>{t}</p>)}
       </div>
       <dl class="facts" data-stagger>
         <div><dt class="mono">Based in</dt><dd>{p.location}</dd></div>
         <div><dt class="mono">Languages</dt><dd>{p.languages.join(' · ')}</dd></div>
-        {p.availability && <div class="wide"><dt class="mono">Looking for</dt><dd>{p.availability}</dd></div>}
       </dl>
     </div>
   </div>

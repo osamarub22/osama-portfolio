@@ -7,12 +7,12 @@ const p = (await getEntry('profile', 'main'))!.data;
   <div class="grid-bg ds-grid" aria-hidden="true"></div>
   <div class="wrap">
     <p class="eyebrow mono"><b>07</b> Contact</p>
-    <h2 id="contact-title" class="h-lg" data-split="lines">Let's build or film something.</h2>
+    <h2 id="contact-title" class="h-lg" data-split="lines">Let's build or film something<span class="dot">.</span></h2>
     <a class="big-mail" href={`mailto:${p.email}`} data-cursor="Write" data-reveal>{p.email}</a>
     <ul class="contact-links" data-stagger>
       <li><a class="btn" href={p.linkedin} target="_blank" rel="noopener" data-magnetic><Icons name="linkedin" /> LinkedIn</a></li>
       <li><a class="btn" href={p.github} target="_blank" rel="noopener" data-magnetic><Icons name="github" /> GitHub</a></li>
-      <li><a class="btn olive" href={`mailto:${p.email}`} data-magnetic><Icons name="mail" /> Email</a></li>
+      <li><a class="btn" href={`mailto:${p.email}`} data-magnetic><Icons name="mail" /> Email</a></li>
       <li><a class="btn solid" href={p.cv} download data-magnetic><Icons name="download" /> Download CV</a></li>
     </ul>
     <footer class="foot mono">

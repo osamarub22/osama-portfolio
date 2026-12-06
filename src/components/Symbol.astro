@@ -1,12 +1,12 @@
 ---
 import raw from '../assets/brand/symbol-reversed.svg?raw';
 // Two-tone Zaytouna symbol, paths extracted from the brand PDF (scripts/extract-logo.py).
-// variant "split": halves take the site's two accents (olive tones only).
+// variant "split": site palette: sandstone + limestone.
 // variant "brand": the real brand colours (pale olive + ivory).
 const { variant = 'brand', class: cls = '' } = Astro.props;
 const vb = raw.match(/viewBox="([^"]+)"/)![1];
 const paths = [...raw.matchAll(/<path fill="[^"]+" d="([^"]+)" transform="([^"]+)"/g)].map((m) => ({ d: m[1], t: m[2] }));
-const fills = variant === 'split' ? ['var(--olive)', 'var(--pale-olive)'] : ['var(--pale-olive)', 'var(--ivory)'];
+const fills = variant === 'split' ? ['var(--sandstone)', 'var(--limestone)'] : ['var(--pale-olive)', 'var(--ivory)'];
 ---
 <svg class={`sym ${cls}`} viewBox={vb} aria-hidden="true" focusable="false" fill-rule="evenodd">
   {paths.map((p, i) => <g class={`sym-${i}`}><path fill={fills[i]} d={p.d} transform={p.t} /></g>)}
