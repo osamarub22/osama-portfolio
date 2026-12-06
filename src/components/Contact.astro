@@ -1,0 +1,24 @@
+---
+import { getEntry } from 'astro:content';
+import Icons from './Icons.astro';
+const p = (await getEntry('profile', 'main'))!.data;
+---
+<section id="contact" class="sec contact" aria-labelledby="contact-title" data-zone="ds">
+  <div class="grid-bg ds-grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow mono"><b>07</b> Contact</p>
+    <h2 id="contact-title" class="h-lg" data-split="lines">Let's build or film something.</h2>
+    <a class="big-mail" href={`mailto:${p.email}`} data-cursor="Write" data-reveal>{p.email}</a>
+    <ul class="contact-links" data-stagger>
+      <li><a class="btn" href={p.linkedin} target="_blank" rel="noopener" data-magnetic><Icons name="linkedin" /> LinkedIn</a></li>
+      <li><a class="btn" href={p.github} target="_blank" rel="noopener" data-magnetic><Icons name="github" /> GitHub</a></li>
+      <li><a class="btn olive" href={`mailto:${p.email}`} data-magnetic><Icons name="mail" /> Email</a></li>
+      <li><a class="btn solid" href={p.cv} download data-magnetic><Icons name="download" /> Download CV</a></li>
+    </ul>
+    <footer class="foot mono">
+      <span>© {new Date().getFullYear()} Osama Abu Al Rub</span>
+      <span>{p.location}</span>
+      <a href="#hero">Back to top ↑</a>
+    </footer>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "task-assignment",
+    "title": "AI-Powered Task Assignment System",
+    "summary": "Co-developed a system that extracts tasks from project descriptions with NLP and matches them to employees by expertise and availability.",
+    "category": "NLP",
+    "tags": [
+      "Flask",
+      "Oracle SQL",
+      "NLP"
+    ],
+    "todo": "Add githubUrl / liveUrl when the repo is public."
+  },
+  {
+    "id": "weather-analysis",
+    "title": "Global Weather Data Analysis",
+    "summary": "Analyzed a global weather dataset with a team over four months, delivering on time despite unexpected challenges.",
+    "category": "Data Analysis",
+    "tags": [
+      "R",
+      "Data Analysis"
+    ],
+    "period": "4 months",
+    "todo": "Add githubUrl when the repo is public."
+  }
+]

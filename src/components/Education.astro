@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+const edu = await getCollection('education');
+---
+<section id="education" class="sec education" aria-labelledby="edu-title" data-zone="ds">
+  <div class="wrap">
+    <p class="eyebrow mono"><b>03</b> Education</p>
+    <h2 id="edu-title" class="sr">Education</h2>
+    {edu.map(({ data: e }) => (
+      <article class="edu-card" data-reveal>
+        <p class="edu-years" aria-label={`${e.start} to ${e.end}`}>
+          <span>{e.start.split(' ').pop()}</span><i aria-hidden="true"></i><span>{e.end.split(' ').pop()}</span>
+        </p>
+        <div>
+          <h3 class="h-lg">{e.degree}</h3>
+          <p class="lead">{e.school}</p>
+          <p class="mono muted">{e.start} – {e.end} · {e.location}</p>
+          {e.notes && <ul>{e.notes.map((n) => <li>{n}</li>)}</ul>}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

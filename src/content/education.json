@@ -1,0 +1,11 @@
+[
+  {
+    "id": "asu",
+    "school": "Applied Science Private University",
+    "degree": "B.Sc. in Data Science and Artificial Intelligence",
+    "start": "Jul 2022",
+    "end": "Aug 2026",
+    "location": "Amman, Jordan",
+    "todo": "GPA, honors and key courses are not in the CV. Add to `notes` if wanted."
+  }
+]

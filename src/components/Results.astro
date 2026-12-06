@@ -1,0 +1,24 @@
+---
+import { getEntry } from 'astro:content';
+const items = (await getEntry('site', 'main'))!.data.accomplishments;
+---
+<section id="results" class="sec accomplishments light" aria-labelledby="res-title" data-zone="light">
+  <div class="wrap">
+    <p class="eyebrow mono"><b>06</b> Accomplishments</p>
+    <h2 id="res-title" class="h-lg" data-split="lines">Results, not adjectives.</h2>
+    <ul class="res-list">
+      {items.map((a) => (
+        <li class="res" data-reveal>
+          <p class="res-v">{a.value}</p>
+          <div>
+            <p class="res-l">{a.label}</p>
+            <p class="res-d">{a.detail.split('Nahno - منصة نحن').length > 1
+              ? <>{a.detail.split('Nahno - منصة نحن')[0]}Nahno - <span lang="ar" dir="rtl">منصة نحن</span>{a.detail.split('Nahno - منصة نحن')[1]}</>
+              : a.detail}</p>
+            <p class="mono res-s">Source: {a.source}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

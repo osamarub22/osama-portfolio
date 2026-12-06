@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Intro from '../components/Intro.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Education from '../components/Education.astro';
+import DSSector from '../components/DSSector.astro';
+import MediaSector from '../components/MediaSector.astro';
+import Results from '../components/Results.astro';
+import Contact from '../components/Contact.astro';
+import Lightbox from '../components/Lightbox.astro';
+---
+<Layout
+  title="Osama Abu Al Rub · Data Science & AI · Zaytouna Production"
+  description="Portfolio of Osama Abu Al Rub, a Data Science & AI graduate in Amman who builds data systems and runs Zaytouna, a media production studio."
+>
+  <Intro />
+  <Nav />
+  <main id="main">
+    <Hero />
+    <About />
+    <Education />
+    <DSSector />
+    <MediaSector />
+    <Results />
+    <Contact />
+  </main>
+  <Lightbox />
+  <script>
+    import '../scripts/main.ts';
+  </script>
+</Layout>

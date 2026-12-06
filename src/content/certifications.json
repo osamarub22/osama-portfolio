@@ -1,0 +1,13 @@
+[
+  {
+    "id": "dp900",
+    "title": "Microsoft Certified: Azure Data Fundamentals",
+    "code": "DP-900",
+    "issuer": "Microsoft"
+  },
+  {
+    "id": "python",
+    "title": "Python Programming",
+    "todo": "Issuer, date and credential URL are not in the CV."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "lore",
+    "title": "Lore Coffee & Desserts",
+    "client": "Lore Coffee & Desserts",
+    "role": "Food & drink photography",
+    "description": "A full menu shoot: cinnamon rolls, waffles, mini doughnuts, dessert cups and a run of iced and hot drinks, lit with softboxes and styled against greenery and warm wood.",
+    "results": [],
+    "links": [],
+    "cover": "../assets/gallery/img-3312.jpg",
+    "coverAlt": "A cinnamon roll on a white plate beside an espresso cup printed with the Lore logo",
+    "todo": "Confirm client credit and add results and links."
+  },
+  {
+    "id": "black-mark",
+    "title": "Black Mark",
+    "client": "Black Mark",
+    "role": "Apparel product photography",
+    "description": "Flat-lay and detail photography of a tracksuit line on dark asphalt, in black and grey colourways.",
+    "results": [],
+    "links": [],
+    "cover": "../assets/gallery/img-2927.jpg",
+    "coverAlt": "A black hoodie and pants laid out on asphalt with a yellow road marking",
+    "todo": "Confirm client credit and add results and links."
+  }
+]

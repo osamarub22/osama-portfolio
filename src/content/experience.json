@@ -1,0 +1,81 @@
+[
+  {
+    "id": "null-solution",
+    "org": "Null-solution",
+    "role": "AI Team Lead & Marketing Manager",
+    "start": "Oct 2026",
+    "end": "Present",
+    "location": "Amman",
+    "sector": "ds",
+    "order": 1,
+    "bullets": [
+      "Founded and scaling an IT solutions company delivering full-stack web (ASP.NET), mobile (Flutter) and enterprise B2B software to SMBs across Amman.",
+      "Secured 3–5 paying clients within the first months; owns technical architecture, delivery and go-to-market strategy."
+    ]
+  },
+  {
+    "id": "abu-nawaf",
+    "org": "Abu Nawaf Media",
+    "role": "Marketing & Web Associate",
+    "start": "May 2026",
+    "end": "Oct 2026",
+    "sector": "media",
+    "order": 2,
+    "bullets": [
+      "Managed social media and AI-assisted video content (Reels) for multiple clients.",
+      "Built and maintained client websites in a lean two-person agency, working directly with the owner."
+    ]
+  },
+  {
+    "id": "piotech",
+    "org": "PioTech",
+    "role": "Database Modeling Intern",
+    "start": "Jul 2025",
+    "end": "Aug 2025",
+    "sector": "ds",
+    "order": 3,
+    "bullets": [
+      "Designed a relational banking database using Oracle, SQL and PL/SQL.",
+      "Wrote stored procedures, functions and complex queries for balance calculations and aggregate reporting; performed CRUD operations and data transformations.",
+      "Applied Python and machine learning techniques to fraud detection tasks."
+    ]
+  },
+  {
+    "id": "hashtag",
+    "org": "Hashtag Media",
+    "role": "Videographer & Video Editor",
+    "start": "Jun 2023",
+    "end": "Apr 2026",
+    "sector": "media",
+    "order": 4,
+    "bullets": [
+      "Produced e-learning videos, green-screen promos and product photography; supported podcast production."
+    ]
+  },
+  {
+    "id": "nahno",
+    "org": "Nahno",
+    "orgAr": "منصة نحن",
+    "role": "Event Coordinator",
+    "start": "Dec 2022",
+    "end": "Aug 2025",
+    "location": "Amman",
+    "sector": "mixed",
+    "order": 5,
+    "bullets": [],
+    "todo": "LinkedIn lists no description for this role. Add bullets."
+  },
+  {
+    "id": "freelance",
+    "org": "Freelance & Volunteer Media",
+    "role": "Self-employed",
+    "start": "2021",
+    "end": "2023",
+    "sector": "media",
+    "order": 6,
+    "bullets": [
+      "Shot real estate and car sales promotional content.",
+      "Led media coverage for Tech 3rabi events and Azra3 Basma Charity."
+    ]
+  }
+]

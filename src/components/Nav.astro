@@ -1,0 +1,28 @@
+---
+import Symbol from './Symbol.astro';
+const items = [
+  ['hero', 'Home'], ['about', 'About'], ['education', 'Education'], ['ds-ai', 'DS & AI'],
+  ['production', 'Zaytouna'], ['results', 'Results'], ['contact', 'Contact'],
+];
+---
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#hero" aria-label="Osama Abu Al Rub, back to top">
+      <Symbol variant="split" /> <span>Osama Abu Al Rub</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul id="nav-list">
+        {items.map(([id, label], i) => (
+          <li><a href={`#${id}`} data-nav={id}><span>{String(i + 1).padStart(2, '0')}</span>{label}</a></li>
+        ))}
+        <li class="ind" aria-hidden="true" id="nav-ind"></li>
+      </ul>
+    </nav>
+    <button class="menu-btn mono" id="menu-btn" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+  </div>
+</header>
+<div class="menu-panel" id="menu-panel" aria-label="Menu">
+  {items.map(([id, label], i) => (
+    <a href={`#${id}`} data-menu-link><span>{String(i + 1).padStart(2, '0')}</span>{label}</a>
+  ))}
+</div>

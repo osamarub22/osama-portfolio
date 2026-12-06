@@ -1,0 +1,139 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Icons from './Icons.astro';
+import { AI_CATEGORIES } from '../content.config';
+const profile = (await getEntry('profile', 'main'))!.data;
+const exp = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const projects = await getCollection('aiProjects');
+const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
+const certs = await getCollection('certifications');
+const sectorLabel = { ds: 'DS & AI', media: 'Media', mixed: 'Operations' } as const;
+// Deterministic node-graph motif for cards without a cover image
+const nodes = (seed: number) => {
+  let s = seed * 9301 + 49297;
+  const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  return Array.from({ length: 9 }, () => [10 + r() * 180, 10 + r() * 100] as [number, number]);
+};
+---
+<section id="ds-ai" class="ds-sector" aria-labelledby="ds-title" data-zone="ds">
+  <div class="grid-bg ds-grid" aria-hidden="true"></div>
+  <div class="wrap ds-head sec">
+    <p class="eyebrow mono"><b>04</b> Sector A · Data Science & AI</p>
+    <h2 id="ds-title" class="h-xl" data-split="lines">Data, models,<br />and the systems<br />around them.</h2>
+    <svg class="net" viewBox="0 0 420 300" aria-hidden="true" focusable="false">
+      <g class="net-lines" stroke="currentColor" stroke-width="1" fill="none" opacity=".5">
+        <path d="M40 220 120 150 210 190 300 90 380 140M120 150 140 60 230 40 300 90M210 190 250 260 340 230 380 140M140 60 60 80 40 220M230 40 380 140" />
+      </g>
+      <g class="net-nodes" fill="currentColor">
+        {[[40,220],[120,150],[210,190],[300,90],[380,140],[140,60],[230,40],[250,260],[340,230],[60,80]].map(([x,y], i) => <circle cx={x} cy={y} r={i % 3 === 0 ? 6 : 4} />)}
+      </g>
+    </svg>
+  </div>
+
+  <!-- Experience -->
+  <div class="wrap block" id="experience">
+    <header class="block-head" data-reveal>
+      <h3 class="h-md"><span class="mono idx">4.1</span> Experience</h3>
+      <p class="muted">Technical and media roles, newest first.</p>
+    </header>
+    <ol class="timeline" id="timeline">
+      <li class="tl-line" aria-hidden="true"><i></i></li>
+      {exp.map(({ data: e }) => (
+        <li class="tl-item" data-sector={e.sector}>
+          <p class="tl-date mono">{e.start} — {e.end}</p>
+          <div class="tl-body">
+            <h4 class="tl-role">{e.role}</h4>
+            <p class="tl-org">
+              {e.org}{e.orgAr && <> - <span lang="ar" dir="rtl">{e.orgAr}</span></>}
+              {e.location && <span class="muted"> · {e.location}</span>}
+              <span class={`chip ${e.sector}`}>{sectorLabel[e.sector]}</span>
+            </p>
+            {e.bullets.length > 0 && <ul>{e.bullets.map((b) => <li>{b}</li>)}</ul>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <!-- Projects -->
+  <div class="wrap block" id="projects">
+    <header class="block-head" data-reveal>
+      <h3 class="h-md"><span class="mono idx">4.2</span> Projects</h3>
+      <p class="muted">Filter by discipline. New repositories slot in by editing one JSON file.</p>
+    </header>
+    <div class="chips" role="group" aria-label="Filter projects by category" data-reveal>
+      <button class="chip-btn" data-filter="all" aria-pressed="true">All <span class="mono">{projects.length}</span></button>
+      {AI_CATEGORIES.map((c) => (
+        <button class="chip-btn" data-filter={c} aria-pressed="false">{c} <span class="mono">{projects.filter((p) => p.data.category === c).length}</span></button>
+      ))}
+    </div>
+    <ul class="proj-grid" id="proj-grid">
+      {projects.map(({ data: p }, i) => (
+        <li class="proj" data-cat={p.category}>
+          <div class="proj-art">
+            {p.image
+              ? <Picture src={p.image} alt={p.imageAlt ?? p.title} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 800px) 90vw, 40vw" loading="lazy" />
+              : (
+                <svg viewBox="0 0 200 120" aria-hidden="true" focusable="false">
+                  <g stroke="currentColor" stroke-width=".8" opacity=".5" fill="none">
+                    {nodes(i + 3).map((n, k, a) => <line x1={n[0]} y1={n[1]} x2={a[(k + 3) % a.length][0]} y2={a[(k + 3) % a.length][1]} />)}
+                  </g>
+                  <g fill="currentColor">{nodes(i + 3).map((n, k) => <circle cx={n[0]} cy={n[1]} r={k % 3 === 0 ? 3.4 : 2.2} />)}</g>
+                </svg>
+              )}
+            <span class="tag mono">{p.category}</span>
+          </div>
+          <div class="proj-body">
+            <h4 class="h-md">{p.title}</h4>
+            <p class="muted">{p.summary}</p>
+            <ul class="tags">{p.tags.map((t) => <li class="mono">{t}</li>)}</ul>
+            <div class="proj-actions">
+              <a class="btn sm" href={p.githubUrl ?? profile.github} target="_blank" rel="noopener"><Icons name="github" /> GitHub</a>
+              {p.liveUrl && <a class="btn sm solid" href={p.liveUrl} target="_blank" rel="noopener"><Icons name="arrow" /> Live</a>}
+            </div>
+          </div>
+        </li>
+      ))}
+      <li class="proj more" data-cat="__always">
+        <a href={profile.github} target="_blank" rel="noopener" data-cursor="Open">
+          <span class="mono">Next repository</span>
+          <strong class="h-md">More on GitHub</strong>
+          <Icons name="arrow" />
+        </a>
+      </li>
+    </ul>
+    <p class="empty" id="proj-empty" hidden>Nothing in this category yet. The next repositories will land here.</p>
+  </div>
+
+  <!-- Skills -->
+  <div class="wrap block" id="skills">
+    <header class="block-head" data-reveal>
+      <h3 class="h-md"><span class="mono idx">4.3</span> Skills</h3>
+    </header>
+    <div class="skills" data-stagger>
+      {skills.map(({ data: s }) => (
+        <section class="skill-group" aria-label={s.group}>
+          <h4 class="mono">{s.group}</h4>
+          <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <!-- Certifications -->
+  <div class="wrap block last" id="certifications">
+    <header class="block-head" data-reveal>
+      <h3 class="h-md"><span class="mono idx">4.4</span> Certifications</h3>
+    </header>
+    <ul class="certs" data-stagger>
+      {certs.map(({ data: c }) => (
+        <li class="cert">
+          <span class="mono">{c.code ?? 'Certificate'}</span>
+          <strong>{c.title}</strong>
+          {c.issuer && <span class="muted">{c.issuer}</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

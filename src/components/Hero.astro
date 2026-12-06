@@ -1,0 +1,58 @@
+---
+import { getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Icons from './Icons.astro';
+const p = (await getEntry('profile', 'main'))!.data;
+---
+<section id="hero" class="hero" aria-labelledby="hero-title" data-zone="ds">
+  <div class="grid-bg hero-grid" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow mono"><b>01</b> Introduction <span class="muted">· {p.location}</span></p>
+      <h1 id="hero-title" class="h-xl" data-split="chars">Osama<br />Abu Al Rub</h1>
+      <p class="hero-roles h-md" data-hero-fade>
+        <span class="muted">I work as a&nbsp;</span>
+        <span class="sr">{p.roles.join(', ')}</span>
+        <span class="roles" aria-hidden="true">
+          {p.roles.map((r, i) => <span class="role" data-i={i}>{r}</span>)}
+        </span>
+      </p>
+      <p class="lead" data-hero-fade>{p.intro}</p>
+      <div class="entry-ctas" data-hero-fade>
+        <a class="entry ds" href="#ds-ai" data-magnetic data-cursor="Go">
+          <span class="mono">04 · Data Science & AI</span>
+          <strong>AI Work</strong>
+          <Icons name="down" />
+        </a>
+        <a class="entry zy" href="#production" data-magnetic data-cursor="Go">
+          <span class="mono">05 · Zaytouna</span>
+          <strong>Production Work</strong>
+          <Icons name="down" />
+        </a>
+      </div>
+      <div class="hero-links" data-hero-fade>
+        <a class="btn sm" href={p.cv} download data-magnetic><Icons name="download" /> Download CV</a>
+        <ul class="socials" aria-label="Social links">
+          <li><a href={p.github} aria-label="GitHub" rel="noopener" target="_blank"><Icons name="github" /></a></li>
+          <li><a href={p.linkedin} aria-label="LinkedIn" rel="noopener" target="_blank"><Icons name="linkedin" /></a></li>
+          <li><a href={`mailto:${p.email}`} aria-label="Email"><Icons name="mail" /></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="false">
+      <div class="egg" id="egg">
+        <div class="half a">
+          <Picture src={p.portrait} alt={p.portraitAlt} formats={['avif', 'webp']} widths={[360, 540, 720]} sizes="(max-width: 900px) 70vw, 36vw" loading="eager" fetchpriority="high" />
+          <i class="tint"></i>
+        </div>
+        <div class="half b" aria-hidden="true">
+          <Picture src={p.portrait} alt="" formats={['avif', 'webp']} widths={[360, 540, 720]} sizes="(max-width: 900px) 70vw, 36vw" loading="eager" />
+          <i class="tint"></i>
+        </div>
+      </div>
+      <span class="tag tag-ds mono">DS & AI</span>
+      <span class="tag tag-zy mono">Zaytouna</span>
+    </div>
+  </div>
+  <a class="scroll-hint mono" href="#about" aria-label="Scroll to About">Scroll</a>
+</section>

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "main",
+    "zaytouna": {
+      "tagline": "Production, cut clean.",
+      "intro": [
+        "Zaytouna is my media production startup. We shoot, edit and publish: short-form reels, e-learning video, green-screen promos, event coverage, and food, drink and product photography.",
+        "The same discipline that goes into a clean data model goes into a clean frame: a clear brief, a tight edit, a result the client can measure."
+      ],
+      "banner": "../assets/brand/banner-team.jpg",
+      "bannerAlt": "The Zaytouna crew of three in black vests and headsets, arms crossed, in front of a sponsor wall at an event",
+      "sideLeft": "../assets/brand/side-vest.jpg",
+      "sideLeftAlt": "A Zaytouna crew member from behind in a black vest printed with the Zaytouna logo, holding a gimbal and wearing a headset at a conference",
+      "sideRight": "../assets/brand/side-osama.jpg",
+      "sideRightAlt": "Osama smiling with arms crossed in a black Zaytouna vest in front of a sponsor wall",
+      "setPhoto": "../assets/photos/osama-on-set.jpg",
+      "setPhotoAlt": "Osama behind the camera on a tripod between two softboxes, shooting a tray of decorated mini doughnuts in a cafe",
+      "sinceYear": 2021,
+      "mediaRoles": 3,
+      "backgroundVideo": "alrayyan-tower"
+    },
+    "accomplishments": [
+      {
+        "value": "DP-900",
+        "label": "Microsoft Certified",
+        "detail": "Azure Data Fundamentals",
+        "source": "CV, LinkedIn"
+      },
+      {
+        "value": "3–5",
+        "label": "Paying clients",
+        "detail": "Signed in the first months at Null-solution, an IT solutions company I founded and scale",
+        "source": "LinkedIn"
+      },
+      {
+        "value": "4 mo",
+        "label": "Delivered on time",
+        "detail": "Global Weather Data Analysis in R, completed with a team despite unexpected challenges",
+        "source": "CV"
+      },
+      {
+        "value": "2y 9m",
+        "label": "Event coordination",
+        "detail": "Coordinating events at Nahno - منصة نحن, Dec 2022 to Aug 2025",
+        "source": "LinkedIn"
+      }
+    ],
+    "todo": [
+      "Add measurable client results (views, reach, sales) to accomplishments and mediaProjects.results once available.",
+      "Counters in the Zaytouna sector use only verifiable numbers: years since 2021, media roles on the CV, and live counts of reels and photos."
+    ]
+  }
+]

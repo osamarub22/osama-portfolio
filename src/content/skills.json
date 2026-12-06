@@ -1,0 +1,49 @@
+[
+  {
+    "id": "prog",
+    "group": "Programming",
+    "items": [
+      "Python",
+      "R",
+      "SQL",
+      "PL/SQL",
+      "Java",
+      "C++",
+      "Dart"
+    ],
+    "order": 1
+  },
+  {
+    "id": "data",
+    "group": "Data & BI",
+    "items": [
+      "Data Analysis",
+      "Database Design",
+      "Oracle SQL",
+      "Tableau",
+      "KNIME"
+    ],
+    "order": 2
+  },
+  {
+    "id": "cloud",
+    "group": "Cloud & Web",
+    "items": [
+      "AWS",
+      "Microsoft Azure",
+      "Flask"
+    ],
+    "order": 3
+  },
+  {
+    "id": "soft",
+    "group": "Working style",
+    "items": [
+      "Teamwork",
+      "Team Leadership",
+      "Working Under Tight Deadlines",
+      "Fast Learner"
+    ],
+    "order": 4
+  }
+]

@@ -1,0 +1,167 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
+import Symbol from './Symbol.astro';
+import Icons from './Icons.astro';
+import { embedFor } from '../lib/video';
+
+const site = (await getEntry('site', 'main'))!.data.zaytouna;
+const reels = (await getCollection('reels')).sort((a, b) => a.data.order - b.data.order);
+const gallery = (await getCollection('gallery')).sort((a, b) => a.data.order - b.data.order);
+const projects = await getCollection('mediaProjects');
+const years = new Date().getFullYear() - site.sinceYear;
+const counters = [
+  { n: years, suffix: '+', label: 'Years producing', note: `since ${site.sinceYear}` },
+  { n: site.mediaRoles, suffix: '', label: 'Media roles', note: 'agency, in-house and freelance' },
+  { n: reels.length, suffix: '', label: 'Reels showcased', note: 'below' },
+  { n: gallery.length, suffix: '', label: 'Frames in the gallery', note: 'food, drink, product' },
+];
+const full = await Promise.all(gallery.map((g) => getImage({ src: g.data.image, width: 1600, format: 'webp', quality: 80 })));
+---
+<section id="production" class="media-sector zay" aria-labelledby="zay-title" data-zone="media">
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Banner -->
+  <div class="zay-banner">
+    <div class="banner-img"><Picture src={site.banner} alt={site.bannerAlt} formats={['avif', 'webp']} widths={[800, 1280, 1920, 2200]} sizes="100vw" loading="lazy" /></div>
+    <div class="banner-shade" aria-hidden="true"></div>
+    <div class="wrap banner-content">
+      <p class="eyebrow mono"><b>05</b> Sector B · Media Production</p>
+      <div class="brand-lockup">
+        <Symbol variant="brand" class="brand-sym" />
+        <div>
+          <h2 id="zay-title" class="zay-name" data-split="chars">Zaytouna</h2>
+          <p class="zay-sub">P R O D U C T I O N</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intro -->
+  <div class="zay-intro">
+    <video class="zay-bgvideo" id="zay-bgvideo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-name={site.backgroundVideo}></video>
+    <div class="wrap intro-grid">
+      <div>
+        <p class="zay-tagline" data-split="lines">{site.tagline}</p>
+        <div class="prose" data-stagger>{site.intro.map((t) => <p>{t}</p>)}</div>
+        <p class="zay-cta" data-reveal><a class="btn olive solid" href="#reels" data-magnetic>Watch the reels <Icons name="down" /></a></p>
+      </div>
+      <figure class="on-set" data-reveal>
+        <Picture src={site.setPhoto} alt={site.setPhotoAlt} formats={['avif', 'webp']} widths={[480, 720, 960]} sizes="(max-width: 900px) 90vw, 36vw" loading="lazy" />
+        <figcaption class="mono">On set · Amman</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- Reels -->
+  <div class="reels" id="reels" aria-labelledby="reels-title">
+    <div class="reels-pin">
+      <header class="wrap reels-head">
+        <h3 id="reels-title" class="zay-h">Selected reels</h3>
+        <p class="mono reels-hint">Scroll · Tap to play</p>
+      </header>
+      <div class="reels-viewport">
+        <ul class="reels-track" id="reels-track" data-lb-group="reels">
+          {reels.map(({ data: r }, i) => {
+            const e = embedFor(r.videoUrl);
+            const label = e.platform === 'instagram' ? 'Instagram reel' : e.platform === 'local' ? 'Preview clip' : e.platform;
+            return (
+              <li class="reel">
+                <button type="button" class="reel-card" data-lb-item
+                  data-type={e.embed ? 'embed' : 'video'}
+                  data-platform={e.platform}
+                  data-embed={e.embed ?? ''} data-href={e.href ?? ''}
+                  data-preview={r.preview ?? ''}
+                  data-title={r.title}
+                  data-caption={[r.client, label].filter(Boolean).join(' · ')}
+                  data-cursor="Play"
+                  >
+                  <span class="reel-frame">
+                    {r.thumbnail
+                      ? <Picture src={r.thumbnail} alt="" formats={['avif', 'webp']} widths={[320, 480]} sizes="(max-width: 700px) 62vw, 22vw" loading="lazy" />
+                      : (
+                        <span class="reel-poster" aria-hidden="true">
+                          <Symbol variant="brand" class="poster-sym" />
+                          <span class="mono">Reel {String(i + 1).padStart(2, '0')}</span>
+                        </span>
+                      )}
+                    {r.preview && (
+                      <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-preview-video data-name={r.preview}></video>
+                    )}
+                    <span class="reel-play"><Icons name="play" /></span>
+                  </span>
+                  <span class="reel-meta">
+                    <span class="sr">Play </span><span class="mono">{String(i + 1).padStart(2, '0')} · {label}</span>
+                    <strong>{r.title}</strong>
+                    {r.client && <span class="muted">{r.client}</span>}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div class="reels-progress" aria-hidden="true"><i id="reels-bar"></i></div>
+    </div>
+  </div>
+
+  <!-- Flanked content -->
+  <div class="flank">
+    <figure class="side side-l" aria-hidden="false">
+      <Picture src={site.sideLeft} alt={site.sideLeftAlt} formats={['avif', 'webp']} widths={[360, 540, 720]} sizes="(min-width: 1200px) 24vw, 100vw" loading="lazy" />
+    </figure>
+    <figure class="side side-r">
+      <Picture src={site.sideRight} alt={site.sideRightAlt} formats={['avif', 'webp']} widths={[540, 800, 1100, 1500]} sizes="(min-width: 1200px) 42vw, 100vw" loading="lazy" />
+    </figure>
+
+    <div class="flank-main">
+      <div class="gallery-block" id="gallery">
+        <header class="block-head" data-reveal>
+          <h3 class="zay-h">Photo gallery</h3>
+          <p class="muted">Food, drink and product photography.</p>
+        </header>
+        <ul class="masonry" data-lb-group="gallery">
+          {gallery.map(({ data: g }, i) => (
+            <li>
+              <button type="button" class="shot" data-lb-item data-type="image" data-full={full[i].src} data-title={g.caption} data-caption={g.project} data-cursor="View" aria-label={`Open photo: ${g.caption}, ${g.project}`}>
+                <Picture src={g.image} alt={`${g.caption}. ${g.project}.`} formats={['avif', 'webp']} widths={[320, 520, 760]} sizes="(max-width: 600px) 46vw, (max-width: 1100px) 30vw, 22vw" loading="lazy" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="counters" id="media-results" aria-label="Production in numbers">
+        <ul>
+          {counters.map((c) => (
+            <li>
+              <p class="count-n"><span data-count={c.n}>0</span>{c.suffix}</p>
+              <p class="count-l">{c.label}</p>
+              <p class="mono count-note">{c.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="clients" id="clients">
+        <header class="block-head" data-reveal>
+          <h3 class="zay-h">Clients &amp; projects</h3>
+        </header>
+        <ul class="client-list" data-stagger>
+          {projects.map(({ data: p }) => (
+            <li class="client">
+              <div class="client-cover"><Picture src={p.cover} alt={p.coverAlt} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 800px) 90vw, 30vw" loading="lazy" /></div>
+              <div>
+                <p class="mono">{p.role}</p>
+                <h4 class="zay-h sm">{p.title}</h4>
+                <p>{p.description}</p>
+                {p.results.length > 0 && <ul class="client-results">{p.results.map((r) => <li>{r}</li>)}</ul>}
+                {p.links.length > 0 && <p class="client-links">{p.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} <Icons name="arrow" /></a>)}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

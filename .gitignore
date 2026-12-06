@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.netlify/
+.astro/
+assets/
+.env
+.env.*
+*.log
+.DS_Store
+shots/
+.playwright-mcp/
+/*.png

@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import '../styles/sections.css';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const base = Astro.site ? Astro.site.origin : '';
+const ogImage = `${base}/og.png`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Osama Abu Al Rub',
+  jobTitle: 'Data Science & AI graduate, Media producer',
+  address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' },
+  sameAs: ['https://github.com/osamarub22', 'https://www.linkedin.com/in/osamaabualrub'],
+  alumniOf: 'Applied Science Private University',
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#070b12" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Osama Abu Al Rub: Data Science & AI and Zaytouna Production" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body data-zone="ds">
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>
