@@ -13,6 +13,11 @@ for (const [name, w, h, mob] of [['desktop', 1440, 900, false], ['mobile', 390, 
     await page.screenshot({ path: `shots/p-${name}-${file}.png` });
   };
   await at('#experience', 0, 'timeline');
+  await at('#education', -60, 'education');
+  await at('#ds-ai', 0, 'ds-intro');
+  await at('#skills', -60, 'skills');
+  await at('#about', 0, 'about');
+  await at('#production', 0, 'banner');
   await at('#production', -h * 0.6, 'enter-a');
   await at('#production', -h * 0.2, 'enter-b');
   await at('.zone-out', -h * 0.8, 'exit-a');
@@ -36,6 +41,8 @@ for (const [name, w, h, mob] of [['desktop', 1440, 900, false], ['mobile', 390, 
     }
     return [...bad].slice(0, 20);
   });
+  const oxideInZay = await page.evaluate(() => [...document.querySelectorAll('#production, #production *')].filter((el) => ['color', 'backgroundColor', 'borderTopColor', 'outlineColor', 'boxShadow', 'fill', 'stroke'].some((p) => getComputedStyle(el)[p].includes('168, 70, 31'))).map((e) => e.className?.baseVal ?? e.className));
+  console.log(name, 'oxide inside #production:', oxideInZay.length ? oxideInZay : 'none');
   console.log(name, odd.length ? odd : 'palette clean outside #production');
   await ctx.close();
 }

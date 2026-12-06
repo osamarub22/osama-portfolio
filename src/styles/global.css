@@ -43,13 +43,14 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-h); backgro
 html.lenis, html.lenis body { height: auto; }
 .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
 .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
-body { margin: 0; font-family: var(--font-sans); color: var(--text); background: var(--ink); line-height: 1.55; font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem); overflow-x: clip; }
+body { -webkit-user-select: none; user-select: none; margin: 0; font-family: var(--font-sans); color: var(--text); background: var(--ink); line-height: 1.55; font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem); overflow-x: clip; }
 img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
 h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
+input, textarea, .big-mail { -webkit-user-select: text; user-select: text; }
 [lang='ar'] { font-family: var(--font-ar); }
 
 :focus-visible { outline: 2px solid var(--limestone); outline-offset: 2px; box-shadow: 0 0 0 5px var(--oxide); border-radius: 4px; }
@@ -80,13 +81,14 @@ section { position: relative; }
 /* ───────── Buttons ───────── */
 .btn { --b: var(--limestone); display: inline-flex; align-items: center; gap: 0.6em; padding: 0.85em 1.35em; border-radius: 999px; border: 1px solid var(--b); background: transparent; color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1; transition: background 0.25s, color 0.25s, border-color 0.25s; will-change: transform; }
 .btn:hover { background: var(--b); color: var(--ink); }
-.btn.solid { --b: var(--oxide); background: var(--oxide); color: var(--limestone); }
+.btn.solid { --b: var(--oxide); background: var(--b); color: var(--limestone); }
 .btn.solid:hover { background: transparent; color: var(--text); }
 .zay .btn { --b: var(--pale-olive); }
 .btn.olive { --b: var(--olive); }
 .btn.olive.solid { color: var(--charcoal); }
 .btn.olive:hover { color: var(--charcoal); }
-.btn.olive.solid:hover { color: var(--ivory); }
+.btn.olive.solid { background: var(--olive); }
+.btn.olive.solid:hover { background: var(--pale-olive); border-color: var(--pale-olive); color: var(--charcoal); }
 .btn svg { width: 1.1em; height: 1.1em; }
 .btn.sm { padding: 0.65em 1em; font-size: 0.85rem; }
 

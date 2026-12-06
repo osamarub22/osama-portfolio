@@ -4,7 +4,7 @@ import { Picture } from 'astro:assets';
 import Icons from './Icons.astro';
 import { AI_CATEGORIES } from '../content.config';
 const profile = (await getEntry('profile', 'main'))!.data;
-const exp = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const exp = (await getCollection('experience')).sort((a, b) => b.data.order - a.data.order); // oldest first
 const projects = await getCollection('aiProjects');
 const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
 const sectorLabel = { ds: 'DS & AI', media: 'Media', mixed: 'Operations' } as const;
@@ -16,7 +16,6 @@ const nodes = (seed: number) => {
 };
 ---
 <section id="ds-ai" class="ds-sector" aria-labelledby="ds-title" data-zone="ds">
-  <div class="grid-bg ds-grid" aria-hidden="true"></div>
   <div class="wrap ds-head sec">
     <p class="eyebrow mono"><b>04</b> Sector A · Data Science & AI</p>
     <h2 id="ds-title" class="h-xl" data-split="lines">Data, models,<br />and the systems<br />around them<span class="dot">.</span></h2>
@@ -25,7 +24,12 @@ const nodes = (seed: number) => {
         <path d="M40 220 120 150 210 190 300 90 380 140M120 150 140 60 230 40 300 90M210 190 250 260 340 230 380 140M140 60 60 80 40 220M230 40 380 140" />
       </g>
       <g class="net-nodes" fill="currentColor">
-        {[[40,220],[120,150],[210,190],[300,90],[380,140],[140,60],[230,40],[250,260],[340,230],[60,80]].map(([x,y], i) => <circle cx={x} cy={y} r={i % 3 === 0 ? 6 : 4} />)}
+        {[[40,220],[120,150],[210,190],[300,90],[380,140],[140,60],[230,40],[250,260],[340,230],[60,80]].map(([x,y], i) => ![1,3,7].includes(i) && <circle cx={x} cy={y} r={i % 3 === 0 ? 6 : 4} />)}
+      </g>
+      <g class="net-key">
+        {[[120,150],[300,90],[250,260]].map(([x,y], i) => (
+          <g><circle class="pulse" cx={x} cy={y} r="8" style={`animation-delay:${i * 0.9}s`} /><circle cx={x} cy={y} r="8" /></g>
+        ))}
       </g>
     </svg>
   </div>
@@ -34,7 +38,7 @@ const nodes = (seed: number) => {
   <div class="wrap block" id="experience">
     <header class="block-head" data-reveal>
       <h3 class="h-md"><span class="mono idx">4.1</span> Experience</h3>
-      <p class="muted">Technical and media roles, newest first.</p>
+      <p class="muted">Technical and media roles, oldest to newest.</p>
     </header>
     <ol class="timeline" id="timeline">
       <li class="tl-line" aria-hidden="true"><i></i></li>

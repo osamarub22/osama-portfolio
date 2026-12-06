@@ -2,7 +2,7 @@
   {
     "id": "main",
     "name": "Osama Abu Al Rub",
-    "headline": "Data Science & AI graduate · Media producer",
+    "headline": "Data Science & AI engineer · Media producer",
     "roles": [
       "Data Scientist",
       "AI Engineer",
@@ -13,7 +13,7 @@
     "linkedin": "https://www.linkedin.com/in/osamaabualrub",
     "github": "https://github.com/osamarub22",
     "cv": "/Osama-Abu-Al-Rub-CV.pdf",
-    "intro": "Data Science & AI graduate who builds data systems by day and runs Zaytouna, a media production studio, the rest of the time.",
+    "intro": "Data Science & AI engineer who builds data systems by day and runs Zaytouna, a media production studio, the rest of the time.",
     "about": [
       "I'm a Data Science and Artificial Intelligence graduate from Applied Science Private University in Amman, skilled in Python, R, Java and SQL, and focused on data analysis, data engineering and database design.",
       "My experience covers Oracle SQL database modeling, data analysis in R, and AWS cloud services. I co-built an AI-powered task management system that uses NLP, and I'm eager to turn data into reliable insights and solutions.",

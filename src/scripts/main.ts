@@ -205,6 +205,9 @@ const start = () => {
         gsap.fromTo(Array.from(el.children), { opacity: 0, y: dist }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }),
       );
 
+      /* oxide underline under each DS & AI subsection title draws in */
+      $$('.block-head .h-md').forEach((h) => gsap.to(h, { '--u': 1, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } }));
+
       /* timeline progress + items */
       /* basalt → charcoal when Zaytouna scrolls in, charcoal → limestone when it scrolls out */
       gsap.fromTo('#production', { backgroundColor: '#1d1e1b' }, { backgroundColor: '#181914', ease: 'none', scrollTrigger: { trigger: '#production', start: 'top bottom', end: 'top 30%', scrub: true } });
@@ -234,7 +237,7 @@ const start = () => {
       gsap.to('.hero-copy', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
 
       /* banner parallax */
-      gsap.fromTo('.banner-img img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.zay-banner', start: 'top bottom', end: 'bottom top', scrub: true } });
+      if (matchMedia('(min-width: 768px)').matches) gsap.fromTo('.banner-img img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.zay-banner', start: 'top bottom', end: 'bottom top', scrub: true } });
 
       if (desktop) {
         /* side images parallax */
