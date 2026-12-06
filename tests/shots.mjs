@@ -5,8 +5,8 @@ const base = process.argv[2] ?? 'http://localhost:4322/';
 const sections = ['hero', 'about', 'education', 'ds-ai', 'production', 'reels', 'gallery', 'media-results', 'clients', 'results', 'contact'];
 const browser = await chromium.launch();
 let problems = 0;
-for (const [name, w, h] of [['desktop', 1440, 900], ['mobile', 390, 844]]) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: name === 'mobile', isMobile: name === 'mobile' });
+for (const [name, w, h] of [['desktop', 1440, 900], ['mobile', 390, 844], ['mobile360', 360, 740]]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: name !== 'desktop', isMobile: name !== 'desktop' });
   const page = await ctx.newPage();
   const logs = [];
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && logs.push(`${m.type()}: ${m.text()}`));

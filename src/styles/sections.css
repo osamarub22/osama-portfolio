@@ -68,12 +68,11 @@
 @media (min-width: 900px) { .about-grid { grid-template-columns: minmax(260px, 420px) minmax(0, 1fr); gap: clamp(48px, 7vw, 120px); } .about-photo { position: sticky; top: 14vh; } }
 
 /* ═════════ 03 EDUCATION ═════════ */
-.education { background: var(--limestone); color: var(--basalt); border-block: 1px solid var(--sandstone); }
-.education .muted, .education .edu-card ul { color: rgba(29, 30, 27, 0.75); }
+.education { background: var(--ink-2); border-block: 1px solid var(--limestone); }
 .edu-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; }
 .edu-card ul { margin-top: 14px; list-style: disc; padding-left: 1.2em; color: var(--muted); }
-.edu-card .lead { margin-block: 14px 10px; color: var(--basalt); }
-.edu-years { display: flex; align-items: center; gap: 14px; font-family: var(--font-zay); font-size: clamp(3.6rem, 1.6rem + 6.8vw, 8.4rem); font-weight: 700; line-height: 0.9; letter-spacing: 0; color: transparent; -webkit-text-stroke: 1.5px var(--basalt); font-variant-numeric: lining-nums tabular-nums; }
+.edu-card .lead { margin-block: 14px 10px; color: var(--limestone); }
+.edu-years { display: flex; align-items: center; gap: 14px; font-family: var(--font-zay); font-size: clamp(3.6rem, 1.6rem + 6.8vw, 8.4rem); font-weight: 700; line-height: 0.9; letter-spacing: 0; color: transparent; -webkit-text-stroke: 1.5px var(--limestone); font-variant-numeric: lining-nums tabular-nums; }
 .edu-years i { width: clamp(24px, 5vw, 80px); height: 2px; background: var(--oxide); }
 @media (min-width: 900px) { .edu-card { grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: clamp(40px, 6vw, 100px); } }
 
@@ -345,9 +344,16 @@ body[data-zone='light'] .nav.solid { background: rgba(29, 30, 27, 0.97); }
 @media (max-width: 767px) {
   .about-photo { max-width: 72%; margin-inline: auto; }
   .about-photo::after { inset: 8px -8px -8px 8px; }
-  .zay-banner { display: block; min-height: 0; overflow: visible; isolation: auto; }
-  .banner-img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
-  .banner-img picture, .banner-img img { position: static; display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; transform: none !important; top: auto; }
-  .banner-shade { display: none; }
-  .banner-content { padding-block: 28px 36px; }
+  /* image stays whole at 3:2, anchored top; the banner is a little taller so the overlay sits on the image's lower part and the band below it */
+  .zay-banner { min-height: calc(100vw * 0.6667 + 64px); }
+  .banner-img { inset: 0 0 auto 0; height: auto; aspect-ratio: 3 / 2; }
+  .banner-img picture, .banner-img img { position: static; display: block; width: 100%; height: 100%; top: auto; object-fit: cover; object-position: top; transform: none !important; }
+  .banner-shade { background: linear-gradient(to top, var(--charcoal) 0%, var(--charcoal) 24%, rgba(24, 25, 20, 0.8) 44%, rgba(24, 25, 20, 0) 78%); }
+  .banner-content { padding-block: 0 16px; }
+  .banner-content .eyebrow { font-size: 0.62rem; margin-bottom: 10px; gap: 0.6em; }
+  .banner-content .eyebrow::before { width: 18px; }
+  .brand-lockup { gap: 12px; }
+  .brand-sym { width: 34px; }
+  .zay-name { font-size: clamp(1.7rem, 9vw, 2.6rem); }
+  .zay-sub { margin-top: 6px; font-size: 0.6rem; }
 }
