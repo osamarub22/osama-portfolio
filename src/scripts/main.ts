@@ -323,15 +323,6 @@ const start = () => {
       card.addEventListener('focus', on);
       card.addEventListener('blur', off);
     });
-
-    /* sector background loop: desktop, not data-saver, only while visible */
-    const bg = $<HTMLVideoElement>('#zay-bgvideo');
-    const saver = (navigator as any).connection?.saveData;
-    if (bg && matchMedia('(min-width: 900px)').matches && !saver) {
-      new IntersectionObserver(([en]) => {
-        if (en.isIntersecting) { if (!bg.src) bg.src = srcFor(bg); bg.play().catch(() => {}); } else bg.pause();
-      }, { rootMargin: '200px' }).observe(bg);
-    }
   }
 
   /* ───── project filter ───── */

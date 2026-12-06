@@ -40,7 +40,7 @@ const full = await Promise.all(gallery.map((g) => getImage({ src: g.data.image, 
 
   <!-- Intro -->
   <div class="zay-intro">
-    <video class="zay-bgvideo" id="zay-bgvideo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-name={site.backgroundVideo}></video>
+    <div class="grain" aria-hidden="true"></div>
     <div class="wrap intro-grid">
       <div>
         <p class="zay-tagline" data-split="lines">{site.tagline}</p>

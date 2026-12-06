@@ -49,7 +49,6 @@ const site = defineCollection({
         setPhotoAlt: z.string(),
         sinceYear: z.number(),
         mediaRoles: z.number(),
-        backgroundVideo: z.string(),
       }),
       accomplishments: z.array(z.object({ value: z.string(), label: z.string(), detail: z.string(), source: z.string() })),
       todo: z.array(z.string()).optional(),
