@@ -6,7 +6,8 @@
     "order": 1,
     "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-01.jpg.",
     "thumbnail": "../assets/reels/reel-01.jpg",
-    "thumbnailAlt": "Cover of Instagram reel 01"
+    "thumbnailAlt": "Cover of Instagram reel 01",
+    "instagram": "https://www.instagram.com/reel/Df5CHyqqBaP/"
   },
   {
     "id": "ig-02",
@@ -15,7 +16,8 @@
     "order": 2,
     "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-02.jpg.",
     "thumbnail": "../assets/reels/reel-02.jpg",
-    "thumbnailAlt": "Cover of Instagram reel 02"
+    "thumbnailAlt": "Cover of Instagram reel 02",
+    "instagram": "https://www.instagram.com/reel/DbGdFKRsy4c/"
   },
   {
     "id": "ig-03",
@@ -24,7 +26,8 @@
     "order": 3,
     "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-03.jpg.",
     "thumbnail": "../assets/reels/reel-03.jpg",
-    "thumbnailAlt": "Cover of Instagram reel 03"
+    "thumbnailAlt": "Cover of Instagram reel 03",
+    "instagram": "https://www.instagram.com/reel/Dd1tfLfgsdu/"
   },
   {
     "id": "ig-04",
@@ -33,7 +36,8 @@
     "order": 4,
     "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-04.jpg.",
     "thumbnail": "../assets/reels/reel-04.jpg",
-    "thumbnailAlt": "Cover of Instagram reel 04"
+    "thumbnailAlt": "Cover of Instagram reel 04",
+    "instagram": "https://www.instagram.com/reel/DdZZygkCbS_/"
   },
   {
     "id": "ig-05",
@@ -42,7 +46,8 @@
     "order": 5,
     "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-05.jpg.",
     "thumbnail": "../assets/reels/reel-05.jpg",
-    "thumbnailAlt": "Cover of Instagram reel 05"
+    "thumbnailAlt": "Cover of Instagram reel 05",
+    "instagram": "https://www.instagram.com/reel/Dds4AcTDdPb/"
   },
   {
     "id": "ig-06",
@@ -51,7 +56,8 @@
     "order": 6,
     "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-06.jpg.",
     "thumbnail": "../assets/reels/reel-06.jpg",
-    "thumbnailAlt": "Cover of Instagram reel 06"
+    "thumbnailAlt": "Cover of Instagram reel 06",
+    "instagram": "https://www.instagram.com/p/DJM8PyhovtL/"
   },
   {
     "id": "alrayyan-tower",
@@ -60,7 +66,8 @@
     "thumbnail": "../assets/reels/alrayyan-tower.jpg",
     "thumbnailAlt": "Frame from the Al Rayyan Tower video",
     "order": 7,
-    "todo": "Titles come from the file names. Local clip has no matching link: add videoUrl once the full video is hosted."
+    "file": "/media/videos/alrayyan-tower.mp4",
+    "poster": "/media/videos/alrayyan-tower-poster.jpg"
   },
   {
     "id": "nlfrc-nirt",
@@ -69,7 +76,8 @@
     "thumbnail": "../assets/reels/nlfrc-nirt.jpg",
     "thumbnailAlt": "Frame from the NLFRC · NIRT video",
     "order": 8,
-    "todo": "Titles come from the file names. Local clip has no matching link: add videoUrl once the full video is hosted."
+    "file": "/media/videos/nlfrc-nirt.mp4",
+    "poster": "/media/videos/nlfrc-nirt-poster.jpg"
   },
   {
     "id": "nqla",
@@ -78,6 +86,7 @@
     "thumbnail": "../assets/reels/nqla.jpg",
     "thumbnailAlt": "Frame from the NQLA video",
     "order": 9,
-    "todo": "Titles come from the file names. Local clip has no matching link: add videoUrl once the full video is hosted."
+    "file": "/media/videos/nqla.mp4",
+    "poster": "/media/videos/nqla-poster.jpg"
   }
 ]

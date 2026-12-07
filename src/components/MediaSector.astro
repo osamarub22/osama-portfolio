@@ -65,11 +65,12 @@ const full = await Promise.all(gallery.map((g) => getImage({ src: g.data.image, 
         <ul class="reels-track" id="reels-track" data-lb-group="reels">
           {reels.map(({ data: r }, i) => {
             const e = embedFor(r.videoUrl);
-            const label = e.platform === 'instagram' ? 'Instagram reel' : e.platform === 'local' ? 'Preview clip' : e.platform;
+            const label = r.file ? 'Full video' : e.platform === 'instagram' ? 'Instagram reel' : e.platform === 'local' ? 'Preview clip' : e.platform;
             return (
               <li class="reel">
                 <button type="button" class="reel-card" data-lb-item
-                  data-type={e.embed ? 'embed' : 'video'}
+                  data-type={r.file ? 'file' : e.embed ? 'embed' : 'video'}
+                  data-file={r.file ?? ''} data-poster={r.poster ?? ''}
                   data-platform={e.platform}
                   data-embed={e.embed ?? ''} data-href={e.href ?? ''}
                   data-preview={r.preview ?? ''}
@@ -97,6 +98,7 @@ const full = await Promise.all(gallery.map((g) => getImage({ src: g.data.image, 
                     {r.client && <span class="muted">{r.client}</span>}
                   </span>
                 </button>
+                {r.instagram && <a class="reel-ig mono" href={r.instagram} target="_blank" rel="noopener">View on Instagram ↗</a>}
               </li>
             );
           })}

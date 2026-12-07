@@ -59,7 +59,7 @@
 .about-photo { position: relative; max-width: 420px; }
 .about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 6px; filter: grayscale(1) contrast(1.05); }
 .about-photo::after { content: ''; position: absolute; inset: 12px -12px -12px 12px; border: 1px solid var(--sandstone); border-radius: 6px; z-index: -1; opacity: 0.35; }
-.about-photo figcaption { margin-top: 18px; }
+.about-photo figcaption { position: absolute; left: 12px; bottom: 12px; margin: 0; padding: 5px 10px; background: rgba(29, 30, 27, 0.88); color: var(--limestone); border-radius: 2px; line-height: 1.2; }
 .prose { display: grid; gap: 1.1em; margin-top: clamp(24px, 3vw, 40px); max-width: 62ch; color: var(--limestone); }
 .facts { display: grid; gap: 22px 40px; margin-top: 40px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); max-width: 760px; }
 .facts > div { border-top: 1px solid var(--line); padding-top: 14px; }
@@ -104,9 +104,11 @@
 /* timeline */
 .timeline { position: relative; display: grid; gap: clamp(16px, 2vw, 24px); padding-left: 28px; }
 .tl-line { position: absolute; left: 4px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
-.tl-line i { display: block; width: 100%; height: 100%; background: var(--sandstone); opacity: 0.45; transform-origin: top; transform: scaleY(0); }
+.tl-line i { display: block; width: 100%; height: 100%; background: var(--oxide); transform-origin: top; transform: scaleY(0); }
 .tl-item { position: relative; display: grid; gap: 2px; }
-.tl-item::before { content: ''; position: absolute; left: -28px; top: 0.5em; width: 9px; height: 9px; border-radius: 50%; background: var(--oxide); border: 2px solid var(--oxide); }
+.tl-item::before { content: ''; position: absolute; left: -28px; top: 0.5em; width: 9px; height: 9px; border-radius: 50%; background: rgba(217, 205, 187, 0.3); border: 2px solid rgba(217, 205, 187, 0.3); transition: transform 0.35s var(--ease), background-color 0.35s, border-color 0.35s; }
+.tl-item.lit::before { transform: scale(1.5); background: var(--oxide); border-color: var(--oxide); }
+@media (prefers-reduced-motion: reduce) { .tl-line i { transform: scaleY(1); } .tl-item::before { transition: none; transform: scale(1.5); background: var(--oxide); border-color: var(--oxide); } }
 .tl-date { color: var(--muted); }
 .tl-role { font-family: var(--font-zay); font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem); letter-spacing: 0; font-weight: 700; line-height: 1.1; }
 .tl-org { color: var(--text); margin-top: 0; }
@@ -356,3 +358,9 @@ body[data-zone='light'] .nav.solid { background: rgba(29, 30, 27, 0.97); }
   .zay-name { font-size: clamp(1.7rem, 9vw, 2.6rem); }
   .zay-sub { margin-top: 6px; font-size: 0.6rem; }
 }
+
+/* SplitText line masks clip descenders (g, y, p, j, q) and trailing punctuation: pad them, cancel the layout cost with negative margins */
+.sl-mask { padding-block: 0.06em 0.22em; margin-block: -0.06em -0.22em; padding-inline: 0 0.14em; margin-inline: 0 -0.14em; }
+.dot { margin-left: 0.04em; }
+.reel-ig { display: inline-block; margin-top: 8px; font-size: 0.68rem; color: var(--pale-olive); opacity: 0.85; text-decoration: underline; text-underline-offset: 3px; }
+.reel-ig:hover { opacity: 1; }

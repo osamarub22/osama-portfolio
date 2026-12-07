@@ -64,6 +64,7 @@ Add to `src/content/reels.json`:
 - **YouTube / Vimeo / Instagram**: paste the normal share link. Nothing loads until the visitor clicks (facade); then the embed iframe is created inside the lightbox.
 - **Google Drive**: paste the share link — it is converted to `/preview`.
 - **Thumbnail**: optional for Instagram (it exposes none) — without it a branded poster is shown.
+- **Local full video (plays with sound in the lightbox)**: add `"file": "/media/videos/name.mp4"` and `"poster": "/media/videos/name-poster.jpg"` to the entry. Encode from the original with `ffmpeg -i in.mp4 -vf "scale='if(gt(iw,ih),720,-2)':'if(gt(iw,ih),-2,720)'" -c:v libx264 -preset slow -crf 25 -maxrate 1500k -bufsize 3000k -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart out.mp4`. Compressed files may be committed (≤20 MB each, ≤120 MB total); the raw originals in `assets/` never. `"instagram"` adds a small "View on Instagram" link.
 - **Hover preview**: add `"preview": "my-clip"` and drop `my-clip.webm` + `my-clip.mp4` (6–10 s, muted, ≤3 MB) in `public/video/`. Make them with:
   `ffmpeg -ss 10 -t 8 -i full.mp4 -an -vf scale=360:-2,fps=24 -c:v libvpx-vp9 -b:v 0 -crf 40 public/video/my-clip.webm` (and `-c:v libx264 -crf 30 -pix_fmt yuv420p -movflags +faststart` for the mp4). Never commit full-length videos.
 

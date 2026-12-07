@@ -123,6 +123,7 @@ const start = () => {
     SplitText.create(h1, {
       type: 'lines,chars',
       mask: 'lines',
+      linesClass: 'sl',
       aria: 'none',
       autoSplit: true,
       onSplit(self) {
@@ -183,6 +184,7 @@ const start = () => {
         SplitText.create(el, {
           type: chars ? 'lines,chars' : 'lines',
           mask: 'lines',
+          linesClass: 'sl',
           aria: 'none',
           autoSplit: true,
           onSplit(self) {
@@ -214,7 +216,18 @@ const start = () => {
       gsap.fromTo('.zone-in', { opacity: 1 }, { opacity: 0, ease: 'none', scrollTrigger: { trigger: '#production', start: 'top bottom', end: 'top 15%', scrub: true } });
       gsap.fromTo('.zone-out', { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: '.zone-out', start: 'top bottom', end: 'bottom 70%', scrub: true } });
 
-      gsap.to('.tl-line i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#timeline', start: 'top 70%', end: 'bottom 70%', scrub: true } });
+      /* timeline: oxide line scrubs with the scroll; each dot lights when the line reaches it */
+      const tlDots = $$('.tl-item');
+      const lineEl = $('.tl-line')!;
+      const lightDots = (p: number) => {
+        const lineTop = lineEl.getBoundingClientRect().top;
+        const lineH = lineEl.getBoundingClientRect().height;
+        tlDots.forEach((it) => {
+          const y = it.getBoundingClientRect().top + parseFloat(getComputedStyle(it, '::before').top || '0') - lineTop;
+          it.classList.toggle('lit', p > 0.001 && p * lineH >= y - 1);
+        });
+      };
+      gsap.to('.tl-line i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#timeline', start: 'top 70%', end: 'bottom 70%', scrub: true, onUpdate: (st) => lightDots(st.progress), onRefresh: (st) => lightDots(st.progress) } });
       $$('.tl-item').forEach((el) =>
         gsap.from(el, { opacity: 0, x: mobile ? 0 : 30, y: mobile ? 20 : 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }),
       );
@@ -325,6 +338,16 @@ const start = () => {
     });
   }
 
+  /* ───── nav logo: top half oxide, pale olive while the Zaytouna section is in view ───── */
+  const logoTop = $('.nav .brand .sym-0 path');
+  if (logoTop) {
+    const to = (c: string) => gsap.to(logoTop, { attr: { fill: c }, duration: reduce ? 0 : 0.6, ease: 'power2.out', overwrite: true });
+    ScrollTrigger.create({
+      trigger: '#production', start: 'top 55%', end: 'bottom 45%',
+      onToggle: (self) => to(self.isActive ? '#B5BD8A' : '#A8461F'),
+    });
+  }
+
   /* ───── project filter ───── */
   const chips = $$<HTMLButtonElement>('.chip-btn');
   const cards = $$('.proj');
@@ -374,6 +397,14 @@ function initLightbox() {
       img.src = d.full!;
       img.alt = `${d.title}. ${d.caption}.`;
       stage.append(img);
+    } else if (d.type === 'file') {
+      const v = document.createElement('video');
+      v.controls = true; v.playsInline = true; v.preload = 'none';
+      v.poster = d.poster!;
+      v.setAttribute('aria-label', `${d.title}, full video`);
+      v.src = d.file!;
+      stage.append(v);
+      v.play().catch(() => {}); // user gesture opened the dialog, so sound is allowed
     } else if (d.type === 'embed') {
       const f = document.createElement('iframe');
       f.src = d.embed!;

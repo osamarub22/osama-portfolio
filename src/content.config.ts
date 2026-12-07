@@ -61,7 +61,7 @@ const experience = defineCollection({
     org: z.string(),
     orgAr: z.string().optional(),
     role: z.string(),
-    start: z.string(),
+    start: z.string(), // empty = unknown, shown as "— Present"
     end: z.string(),
     location: z.string().optional(),
     sector: z.enum(['ds', 'media', 'mixed']),
@@ -145,6 +145,12 @@ const reels = defineCollection({
       thumbnailAlt: z.string().optional(),
       /** base name of a loop in public/video (e.g. "nqla" -> /video/nqla.webm + .mp4) */
       preview: z.string().optional(),
+      /** compressed local file in /public (H.264 + AAC). When set, the lightbox plays it with sound. */
+      file: z.string().optional(),
+      /** poster for the local file */
+      poster: z.string().optional(),
+      /** public Instagram page, shown as a secondary text link */
+      instagram: z.string().url().optional(),
       order: z.number(),
       todo: z.string().optional(),
     }),

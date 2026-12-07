@@ -44,7 +44,7 @@ const nodes = (seed: number) => {
       <li class="tl-line" aria-hidden="true"><i></i></li>
       {exp.map(({ data: e }) => (
         <li class="tl-item" data-sector={e.sector}>
-          <p class="tl-date mono">{e.start} — {e.end}</p>
+          <p class="tl-date mono">{e.start ? `${e.start} — ${e.end}` : `— ${e.end}`}</p>
           <div class="tl-body">
             <h4 class="tl-role">{e.role}</h4>
             <p class="tl-org">

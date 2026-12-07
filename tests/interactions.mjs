@@ -37,6 +37,7 @@ console.log('# desktop');
   await shot.scrollIntoViewIfNeeded();
   await shot.click();
   await page.waitForSelector('#lightbox[open]');
+  await page.locator('#lb-stage img').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
   ok(await page.locator('#lb-stage img').isVisible(), 'gallery lightbox opens with image');
   ok((await page.textContent('#lb-count')).startsWith('01 / 32'), 'counter 01 / 32');
   await page.keyboard.press('ArrowRight');

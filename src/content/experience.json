@@ -77,5 +77,16 @@
       "Shot real estate and car sales promotional content.",
       "Led media coverage for Tech 3rabi events and Azra3 Basma Charity."
     ]
+  },
+  {
+    "id": "zaytouna-media",
+    "org": "Zaytouna Media",
+    "role": "Founder & Producer",
+    "start": "",
+    "end": "Present",
+    "sector": "media",
+    "order": 0,
+    "bullets": [],
+    "todo": "Start date is not on the CV or LinkedIn. Add it (start) and a one-line description."
   }
 ]
