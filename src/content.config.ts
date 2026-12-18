@@ -127,6 +127,8 @@ const mediaProjects = defineCollection({
       description: z.string(),
       results: z.array(z.string()),
       links: z.array(link),
+      /** client's Instagram profile; links the cover image and adds an "Instagram ↗" link */
+      instagram: z.string().url().optional(),
       cover: image(),
       coverAlt: z.string(),
       todo: z.string().optional(),
@@ -139,7 +141,7 @@ const reels = defineCollection({
     z.object({
       title: z.string(),
       client: z.string().optional(),
-      /** YouTube, Vimeo, Google Drive or Instagram URL. Omit for a local preview-only clip. */
+      /** YouTube, Vimeo or Google Drive URL. Omit when `file` is set or for a local preview-only clip. */
       videoUrl: z.string().url().optional(),
       thumbnail: image().optional(),
       thumbnailAlt: z.string().optional(),

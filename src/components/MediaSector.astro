@@ -65,7 +65,7 @@ const full = await Promise.all(gallery.map((g) => getImage({ src: g.data.image, 
         <ul class="reels-track" id="reels-track" data-lb-group="reels">
           {reels.map(({ data: r }, i) => {
             const e = embedFor(r.videoUrl);
-            const label = r.file ? 'Full video' : e.platform === 'instagram' ? 'Instagram reel' : e.platform === 'local' ? 'Preview clip' : e.platform;
+            const label = r.file ? 'Full video' : e.platform === 'local' ? 'Preview clip' : e.platform;
             return (
               <li class="reel">
                 <button type="button" class="reel-card" data-lb-item
@@ -114,7 +114,7 @@ const full = await Promise.all(gallery.map((g) => getImage({ src: g.data.image, 
       <Picture src={site.sideLeft} alt={site.sideLeftAlt} formats={['avif', 'webp']} widths={[360, 540, 720]} sizes="(min-width: 1200px) 24vw, 100vw" loading="lazy" />
     </figure>
     <figure class="side side-r">
-      <Picture src={site.sideRight} alt={site.sideRightAlt} formats={['avif', 'webp']} widths={[540, 800, 1100, 1500]} sizes="(min-width: 1200px) 42vw, 100vw" loading="lazy" />
+      <Picture src={site.sideRight} alt={site.sideRightAlt} formats={['avif', 'webp']} widths={[800, 1200, 1677]} sizes="(min-width: 1200px) calc(62vh * 1.79), 100vw" fallbackFormat="jpg" loading="lazy" />
     </figure>
 
     <div class="flank-main">
@@ -153,11 +153,16 @@ const full = await Promise.all(gallery.map((g) => getImage({ src: g.data.image, 
         <ul class="client-list" data-stagger>
           {projects.map(({ data: p }) => (
             <li class="client">
-              <div class="client-cover"><Picture src={p.cover} alt={p.coverAlt} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 800px) 90vw, 30vw" loading="lazy" /></div>
+              <div class="client-cover">
+                {p.instagram
+                  ? <a href={p.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} on Instagram (opens in a new tab)`}><Picture src={p.cover} alt={p.coverAlt} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 800px) 90vw, 30vw" loading="lazy" /></a>
+                  : <Picture src={p.cover} alt={p.coverAlt} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 800px) 90vw, 30vw" loading="lazy" />}
+              </div>
               <div>
                 <p class="mono">{p.role}</p>
                 <h4 class="zay-h sm">{p.title}</h4>
                 <p>{p.description}</p>
+                {p.instagram && <p class="client-ig"><a class="mono" href={p.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a></p>}
                 {p.results.length > 0 && <ul class="client-results">{p.results.map((r) => <li>{r}</li>)}</ul>}
                 {p.links.length > 0 && <p class="client-links">{p.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} <Icons name="arrow" /></a>)}</p>}
               </div>

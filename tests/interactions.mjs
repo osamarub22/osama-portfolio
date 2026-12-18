@@ -54,18 +54,25 @@ console.log('# desktop');
   await reel.focus();
   await page.keyboard.press('Enter');
   await page.waitForSelector('#lightbox[open]');
-  const src = await page.getAttribute('#lb-stage iframe', 'src');
-  ok(/instagram\.com\/reel\/.+\/embed/.test(src ?? ''), 'instagram reel loads /embed iframe: ' + src);
+  ok(await page.locator('#lb-stage video').count() === 1, 'reel 01 plays in <video>');
+  ok(await page.locator('iframe').count() === 0, 'no iframe in the page');
+  const total = await page.locator('.reel-card').count();
+  ok(total === 8, 'eight reel cards (NLFRC once): ' + total);
   await page.keyboard.press('ArrowRight');
-  ok((await page.textContent('#lb-count')).startsWith('02 / 09'), 'reel next');
-  for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowRight');
-  ok(await page.locator('#lb-stage video').count() === 1, 'local clip opens <video>');
+  ok((await page.textContent('#lb-count')).startsWith('02 / 08'), 'reel next -> 02');
+  ok((await page.getAttribute('#lb-stage video', 'src')) === '/media/videos/nlfrc-nirt.mp4', 'reel 02 is the local NLFRC file');
+  ok((await page.getAttribute('#lb-stage video', 'poster')).includes('nlfrc-nirt-poster'), 'reel 02 uses the NLFRC poster');
+  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
+  ok((await page.textContent('#lb-count')).startsWith('06 / 08'), 'reel 06');
+  ok((await page.getAttribute('#lb-stage video', 'src')) === '/media/reels/reel-06.mp4', 'reel 06 plays the local file');
+  await page.waitForFunction(() => document.querySelector('#lb-stage video')?.readyState >= 2, null, { timeout: 8000 }).catch(() => {});
+  ok(await page.evaluate(() => document.querySelector('#lb-stage video').readyState >= 2 && !document.querySelector('#lb-stage video').error), 'reel 06 video loads');
   await page.keyboard.press('Escape');
 
   // hover preview
-  await page.locator('.reel-card').nth(8).scrollIntoViewIfNeeded();
+  await page.locator('.reel-card').nth(7).scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
-  await page.locator('.reel-card').nth(8).hover({ force: true });
+  await page.locator('.reel-card').nth(7).hover({ force: true });
   await page.waitForTimeout(700);
   ok(await page.evaluate(() => !!document.querySelector('[data-preview-video][src]')), 'hover loads preview video');
 
@@ -74,6 +81,19 @@ console.log('# desktop');
   await page.waitForTimeout(2600);
   const nums = await page.$$eval('[data-count]', (els) => els.map((e) => e.textContent + '/' + e.dataset.count));
   ok(nums.every((n) => n.split('/')[0] === n.split('/')[1]), 'counters finish: ' + nums.join(', '));
+
+  // clients
+  const cl = await page.$$eval('.client', (els) => els.map((e) => ({ t: e.querySelector('h4').textContent, c: e.querySelector('.client-cover a')?.href, l: e.querySelector('.client-ig a')?.href, rel: e.querySelector('.client-ig a')?.rel, tg: e.querySelector('.client-ig a')?.target, txt: e.querySelector('.client-ig a')?.textContent })));
+  const lore = cl.find((c) => c.t.startsWith('Lore')), bw = cl.find((c) => c.t === 'Black Wear');
+  ok(lore.c === 'https://www.instagram.com/_lore_coffee/' && lore.l === lore.c && lore.rel.includes('noopener') && lore.rel.includes('noreferrer') && lore.tg === '_blank' && lore.txt.startsWith('Instagram'), 'Lore cover + link -> instagram.com/_lore_coffee');
+  ok(bw.c === 'https://www.instagram.com/black_wear.0/' && bw.l === bw.c && bw.rel.includes('noopener') && bw.rel.includes('noreferrer'), 'Black Wear cover + link -> instagram.com/black_wear.0');
+
+  // about caption gone, GitHub button hidden without a repo
+  ok(await page.locator('.about-photo figcaption').count() === 0, 'About photo has no caption');
+  ok(await page.locator('.proj:not(.more) a[href*="github.com"]').count() === 0, 'no GitHub button on projects without a repo');
+
+  // Zaytouna side image
+  ok(await page.evaluate(() => /press-wall/.test(document.querySelector('.side-r img').currentSrc)), 'right side image is press-wall');
 
   // nav
   await page.click('#nav-list a[data-nav="contact"]');
@@ -87,9 +107,20 @@ console.log('# mobile');
 {
   const { ctx, page, errs } = await fresh({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.tap('#menu-btn');
+  await page.waitForTimeout(1400);
   ok((await page.getAttribute('#menu-btn', 'aria-expanded')) === 'true', 'menu opens');
+  
+  ok((await page.locator('#menu-btn').innerText()).toUpperCase().includes('CLOSE'), 'MENU button shows CLOSE');
+  ok(await page.evaluate(() => getComputedStyle(document.documentElement).overflow === 'hidden' && getComputedStyle(document.body).overflow === 'hidden'), 'body scroll locked while open');
+  ok(await page.evaluate(() => [...document.querySelectorAll('[data-menu-link]')].every((a) => getComputedStyle(a).opacity === '1')), 'links staggered in fully');
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(1300);
+  ok(!(await page.locator('#menu-panel.open').count()) && (await page.getAttribute('#menu-btn', 'aria-expanded')) === 'false', 'Esc closes the menu');
+  ok(await page.evaluate(() => getComputedStyle(document.documentElement).overflow !== 'hidden'), 'scroll unlocked after close');
+  await page.tap('#menu-btn');
+  await page.waitForTimeout(1400);
   await page.tap('#menu-panel a[href="#ds-ai"]');
-  await page.waitForTimeout(2000);
+  await page.waitForTimeout(2200);
   ok(!(await page.locator('#menu-panel.open').count()), 'menu closes after navigation');
   ok(await page.evaluate(() => document.getElementById('ds-ai').getBoundingClientRect().top < 200), 'scrolled to DS & AI');
   await page.locator('#gallery .shot').first().scrollIntoViewIfNeeded();
@@ -106,6 +137,14 @@ console.log('# reduced motion');
   ok(await page.locator('#intro').count() === 0, 'intro removed');
   const hidden = await page.evaluate(() => [...document.querySelectorAll('[data-reveal],[data-stagger]>*')].filter((e) => getComputedStyle(e).opacity !== '1').length);
   ok(hidden === 0, 'nothing left hidden');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.click('#menu-btn');
+  await page.waitForTimeout(500);
+  ok(await page.locator('#menu-panel.open').count() === 1 && (await page.locator('#menu-panel').evaluate((e) => getComputedStyle(e).opacity)) === '1', 'reduced motion: menu fades open');
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(500);
+  ok(!(await page.locator('#menu-panel.open').count()), 'reduced motion: menu closes');
+  await page.setViewportSize({ width: 1440, height: 900 });
   ok((await page.locator('.hero .role').first().evaluate((e) => getComputedStyle(e).display)) === 'inline', 'roles shown statically');
   ok(errs.length === 0, 'no console errors ' + errs.join(' | '));
   await ctx.close();

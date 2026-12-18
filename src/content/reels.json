@@ -2,62 +2,68 @@
   {
     "id": "ig-01",
     "title": "Reel 01",
-    "videoUrl": "https://www.instagram.com/reel/Df5CHyqqBaP/",
     "order": 1,
-    "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-01.jpg.",
     "thumbnail": "../assets/reels/reel-01.jpg",
-    "thumbnailAlt": "Cover of Instagram reel 01",
-    "instagram": "https://www.instagram.com/reel/Df5CHyqqBaP/"
+    "thumbnailAlt": "Frame from reel 01",
+    "file": "/media/reels/reel-01.mp4",
+    "poster": "/media/reels/reel-01-poster.jpg",
+    "instagram": "https://www.instagram.com/reel/Df5CHyqqBaP/",
+    "todo": "Add a real title and client."
   },
   {
-    "id": "ig-02",
-    "title": "Reel 02",
-    "videoUrl": "https://www.instagram.com/reel/DbGdFKRsy4c/",
+    "id": "nlfrc-nirt",
+    "title": "NLFRC · NIRT",
     "order": 2,
-    "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-02.jpg.",
-    "thumbnail": "../assets/reels/reel-02.jpg",
-    "thumbnailAlt": "Cover of Instagram reel 02",
-    "instagram": "https://www.instagram.com/reel/DbGdFKRsy4c/"
+    "thumbnail": "../assets/reels/nlfrc-nirt.jpg",
+    "thumbnailAlt": "Frame from the NLFRC · NIRT recap",
+    "file": "/media/videos/nlfrc-nirt.mp4",
+    "poster": "/media/videos/nlfrc-nirt-poster.jpg",
+    "instagram": "https://www.instagram.com/reel/DbGdFKRsy4c/",
+    "todo": "Add a real title and client."
   },
   {
     "id": "ig-03",
     "title": "Reel 03",
-    "videoUrl": "https://www.instagram.com/reel/Dd1tfLfgsdu/",
     "order": 3,
-    "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-03.jpg.",
     "thumbnail": "../assets/reels/reel-03.jpg",
-    "thumbnailAlt": "Cover of Instagram reel 03",
-    "instagram": "https://www.instagram.com/reel/Dd1tfLfgsdu/"
+    "thumbnailAlt": "Frame from reel 03",
+    "file": "/media/reels/reel-03.mp4",
+    "poster": "/media/reels/reel-03-poster.jpg",
+    "instagram": "https://www.instagram.com/reel/Dd1tfLfgsdu/",
+    "todo": "Add a real title and client."
   },
   {
     "id": "ig-04",
     "title": "Reel 04",
-    "videoUrl": "https://www.instagram.com/reel/DdZZygkCbS_/",
     "order": 4,
-    "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-04.jpg.",
     "thumbnail": "../assets/reels/reel-04.jpg",
-    "thumbnailAlt": "Cover of Instagram reel 04",
-    "instagram": "https://www.instagram.com/reel/DdZZygkCbS_/"
+    "thumbnailAlt": "Frame from reel 04",
+    "file": "/media/reels/reel-04.mp4",
+    "poster": "/media/reels/reel-04-poster.jpg",
+    "instagram": "https://www.instagram.com/reel/DdZZygkCbS_/",
+    "todo": "Add a real title and client."
   },
   {
     "id": "ig-05",
     "title": "Reel 05",
-    "videoUrl": "https://www.instagram.com/reel/Dds4AcTDdPb/",
     "order": 5,
-    "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-05.jpg.",
     "thumbnail": "../assets/reels/reel-05.jpg",
-    "thumbnailAlt": "Cover of Instagram reel 05",
-    "instagram": "https://www.instagram.com/reel/Dds4AcTDdPb/"
+    "thumbnailAlt": "Frame from reel 05",
+    "file": "/media/reels/reel-05.mp4",
+    "poster": "/media/reels/reel-05-poster.jpg",
+    "instagram": "https://www.instagram.com/reel/Dds4AcTDdPb/",
+    "todo": "Add a real title and client."
   },
   {
     "id": "ig-06",
     "title": "Reel 06",
-    "videoUrl": "https://www.instagram.com/p/DJM8PyhovtL/",
     "order": 6,
-    "todo": "Add a real title and client. Cover is the public Instagram cover; to replace it drop assets/media/reel-covers/reel-06.jpg.",
     "thumbnail": "../assets/reels/reel-06.jpg",
-    "thumbnailAlt": "Cover of Instagram reel 06",
-    "instagram": "https://www.instagram.com/p/DJM8PyhovtL/"
+    "thumbnailAlt": "Frame from reel 06",
+    "file": "/media/reels/reel-06.mp4",
+    "poster": "/media/reels/reel-06-poster.jpg",
+    "instagram": "https://www.instagram.com/p/DJM8PyhovtL/",
+    "todo": "Add a real title and client."
   },
   {
     "id": "alrayyan-tower",
@@ -70,22 +76,12 @@
     "poster": "/media/videos/alrayyan-tower-poster.jpg"
   },
   {
-    "id": "nlfrc-nirt",
-    "title": "NLFRC · NIRT",
-    "preview": "nlfrc-nirt",
-    "thumbnail": "../assets/reels/nlfrc-nirt.jpg",
-    "thumbnailAlt": "Frame from the NLFRC · NIRT video",
-    "order": 8,
-    "file": "/media/videos/nlfrc-nirt.mp4",
-    "poster": "/media/videos/nlfrc-nirt-poster.jpg"
-  },
-  {
     "id": "nqla",
     "title": "NQLA",
     "preview": "nqla",
     "thumbnail": "../assets/reels/nqla.jpg",
     "thumbnailAlt": "Frame from the NQLA video",
-    "order": 9,
+    "order": 8,
     "file": "/media/videos/nqla.mp4",
     "poster": "/media/videos/nqla-poster.jpg"
   }

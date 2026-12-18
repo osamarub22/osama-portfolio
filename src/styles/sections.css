@@ -59,7 +59,6 @@
 .about-photo { position: relative; max-width: 420px; }
 .about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 6px; filter: grayscale(1) contrast(1.05); }
 .about-photo::after { content: ''; position: absolute; inset: 12px -12px -12px 12px; border: 1px solid var(--sandstone); border-radius: 6px; z-index: -1; opacity: 0.35; }
-.about-photo figcaption { position: absolute; left: 12px; bottom: 12px; margin: 0; padding: 5px 10px; background: rgba(29, 30, 27, 0.88); color: var(--limestone); border-radius: 2px; line-height: 1.2; }
 .prose { display: grid; gap: 1.1em; margin-top: clamp(24px, 3vw, 40px); max-width: 62ch; color: var(--limestone); }
 .facts { display: grid; gap: 22px 40px; margin-top: 40px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); max-width: 760px; }
 .facts > div { border-top: 1px solid var(--line); padding-top: 14px; }
@@ -244,6 +243,9 @@
   .side { display: block; position: sticky; top: 16vh; align-self: start; width: min(calc(100% - 28px), 340px); height: 62vh; will-change: transform; }
   .side picture, .side img { width: 100%; height: 100%; }
   .side img { object-fit: cover; border-radius: 4px; filter: saturate(0.85); }
+  /* press-wall: Osama's body is ~43% of the image height wide, so the frame is 1:2 to keep him whole at any column width */
+  .side-r { height: auto; aspect-ratio: 1 / 2; }
+  .side-r img { object-position: 46% 50%; }
   .side-l { grid-column: 1; grid-row: 1; justify-self: end; margin-right: 24px; }
   .side-r { grid-column: 3; grid-row: 1; justify-self: start; margin-left: 24px; margin-top: 18vh; }
 }
@@ -271,6 +273,11 @@
 .client { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding-bottom: 28px; border-bottom: 1px solid rgba(246, 244, 235, 0.16); }
 .client-cover img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; }
 .client .mono { color: var(--pale-olive); }
+.client-cover a { display: block; border-radius: 4px; }
+.client-cover a:focus-visible { outline: 2px solid var(--pale-olive); outline-offset: 3px; }
+.client-ig { margin-top: 12px; }
+.client-ig a { color: var(--pale-olive); font-size: 0.8rem; letter-spacing: 0.08em; text-decoration: underline; text-underline-offset: 4px; }
+.client-ig a:hover, .client-ig a:focus-visible { color: var(--limestone); }
 .client-results { margin-top: 12px; display: grid; gap: 4px; list-style: disc; padding-left: 1.2em; }
 .client-links { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
 .client-links a { display: inline-flex; gap: 6px; color: var(--pale-olive); }

@@ -7,7 +7,6 @@ const p = (await getEntry('profile', 'main'))!.data;
   <div class="wrap about-grid">
     <figure class="about-photo" data-reveal>
       <Picture src={p.portrait} alt={p.portraitAlt} formats={['avif', 'webp']} widths={[320, 480, 640]} sizes="(max-width: 900px) 80vw, 30vw" loading="lazy" />
-      <figcaption class="mono muted">{p.location}</figcaption>
     </figure>
     <div class="about-copy">
       <p class="eyebrow mono"><b>02</b> About</p>

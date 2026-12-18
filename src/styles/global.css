@@ -132,6 +132,21 @@ html:not(.js) #intro { display: none; }
 .nav .menu-btn { display: inline-flex; gap: 10px; align-items: center; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
 .menu-panel { position: fixed; inset: 0; z-index: 90; background: var(--ink); display: none; padding: calc(var(--nav-h) + 24px) var(--pad) 40px; flex-direction: column; justify-content: center; gap: 4px; }
 .menu-panel.open { display: flex; }
+.menu-panel.closing { pointer-events: none; }
+.mb-icon { position: relative; width: 16px; height: 10px; display: inline-block; }
+.mb-icon i { position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; border-radius: 1px; }
+.mb-icon i:first-child { top: 0; }
+.mb-icon i:last-child { bottom: 0; }
+.mb-text { position: relative; display: inline-grid; overflow: hidden; line-height: 1.2; text-transform: uppercase; }
+.mb-text > span { grid-area: 1 / 1; }
+.mb-b { transform: translateY(110%); }
+.nav .menu-btn[aria-expanded="true"] .mb-b { transform: none; }
+.nav .menu-btn[aria-expanded="true"] .mb-a { transform: translateY(-110%); }
+.nav .menu-btn[aria-expanded="true"] .mb-icon i:first-child { top: 4px; transform: rotate(45deg); }
+.nav .menu-btn[aria-expanded="true"] .mb-icon i:last-child { bottom: 4px; transform: rotate(-45deg); }
+/* JS takes over these transitions with GSAP; without it (or with reduced motion) the CSS swap still works */
+.mb-text > span, .mb-icon i { transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1), top 0.45s cubic-bezier(0.7, 0, 0.2, 1), bottom 0.45s cubic-bezier(0.7, 0, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .mb-text > span, .mb-icon i { transition: none; } }
 .menu-panel a { display: flex; gap: 16px; align-items: baseline; text-decoration: none; font-family: var(--font-zay); font-size: clamp(2.3rem, 10vw, 3.6rem); font-weight: 600; letter-spacing: 0; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .menu-panel a span { font-family: var(--font-mono); font-size: 0.8rem; color: var(--sandstone); }
 @media (min-width: 1000px) { .nav ul { display: flex; } .nav .menu-btn { display: none; } }

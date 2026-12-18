@@ -18,7 +18,10 @@ const items = [
         <li class="ind" aria-hidden="true" id="nav-ind"></li>
       </ul>
     </nav>
-    <button class="menu-btn mono" id="menu-btn" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+    <button class="menu-btn mono" id="menu-btn" aria-expanded="false" aria-controls="menu-panel" aria-label="Menu">
+      <span class="mb-icon" aria-hidden="true"><i></i><i></i></span>
+      <span class="mb-text" aria-hidden="true"><span class="mb-a">Menu</span><span class="mb-b">Close</span></span>
+    </button>
   </div>
 </header>
 <div class="menu-panel" id="menu-panel" aria-label="Menu">

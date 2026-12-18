@@ -91,7 +91,7 @@ const nodes = (seed: number) => {
             <p class="muted">{p.summary}</p>
             <ul class="tags">{p.tags.map((t) => <li class="mono">{t}</li>)}</ul>
             <div class="proj-actions">
-              <a class="btn sm" href={p.githubUrl ?? profile.github} target="_blank" rel="noopener"><Icons name="github" /> GitHub</a>
+              {p.githubUrl && <a class="btn sm" href={p.githubUrl} target="_blank" rel="noopener"><Icons name="github" /> GitHub</a>}
               {p.liveUrl && <a class="btn sm solid" href={p.liveUrl} target="_blank" rel="noopener"><Icons name="arrow" /> Live</a>}
             </div>
           </div>

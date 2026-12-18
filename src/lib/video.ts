@@ -1,4 +1,4 @@
-export type Platform = 'youtube' | 'vimeo' | 'drive' | 'instagram' | 'local';
+export type Platform = 'youtube' | 'vimeo' | 'drive' | 'local';
 
 export interface EmbedInfo {
   platform: Platform;
@@ -28,10 +28,6 @@ export function embedFor(url?: string): EmbedInfo {
     const m = u.pathname.match(/\/d\/([^/]+)/);
     const id = m?.[1] ?? u.searchParams.get('id');
     return { platform: 'drive', embed: `https://drive.google.com/file/d/${id}/preview`, href: `https://drive.google.com/file/d/${id}/view` };
-  }
-  if (host.endsWith('instagram.com')) {
-    const clean = `https://www.instagram.com${u.pathname.replace(/\/?$/, '/')}`;
-    return { platform: 'instagram', embed: `${clean}embed`, href: clean };
   }
   return { platform: 'local', href: url };
 }

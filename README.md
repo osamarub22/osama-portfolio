@@ -61,9 +61,9 @@ Add to `src/content/reels.json`:
   "thumbnail": "../assets/reels/brand-film.jpg", "thumbnailAlt": "Frame from the film", "order": 10 }
 ```
 
-- **YouTube / Vimeo / Instagram**: paste the normal share link. Nothing loads until the visitor clicks (facade); then the embed iframe is created inside the lightbox.
+- **YouTube / Vimeo / Google Drive**: paste the normal share link. Nothing loads until the visitor clicks (facade); then the embed iframe is created inside the lightbox.
 - **Google Drive**: paste the share link — it is converted to `/preview`.
-- **Thumbnail**: optional for Instagram (it exposes none) — without it a branded poster is shown.
+- **Thumbnail**: optional — without it a branded poster is shown. Instagram reels are not embedded; download them (`pip install -U yt-dlp`), compress, and use `file` + `poster`.
 - **Local full video (plays with sound in the lightbox)**: add `"file": "/media/videos/name.mp4"` and `"poster": "/media/videos/name-poster.jpg"` to the entry. Encode from the original with `ffmpeg -i in.mp4 -vf "scale='if(gt(iw,ih),720,-2)':'if(gt(iw,ih),-2,720)'" -c:v libx264 -preset slow -crf 25 -maxrate 1500k -bufsize 3000k -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart out.mp4`. Compressed files may be committed (≤20 MB each, ≤120 MB total); the raw originals in `assets/` never. `"instagram"` adds a small "View on Instagram" link.
 - **Hover preview**: add `"preview": "my-clip"` and drop `my-clip.webm` + `my-clip.mp4` (6–10 s, muted, ≤3 MB) in `public/video/`. Make them with:
   `ffmpeg -ss 10 -t 8 -i full.mp4 -an -vf scale=360:-2,fps=24 -c:v libvpx-vp9 -b:v 0 -crf 40 public/video/my-clip.webm` (and `-c:v libx264 -crf 30 -pix_fmt yuv420p -movflags +faststart` for the mp4). Never commit full-length videos.
@@ -93,7 +93,7 @@ The Zaytouna wordmark in `Zaytouna JUMP CUT.pdf` is outlined (no font is embedde
 
 ## Reel covers
 
-The six Instagram covers were fetched from each reel's public `og:image` and are committed as `src/assets/reels/reel-01.jpg … reel-06.jpg` (360 px wide, which is all Instagram serves). To replace one with a sharper image, drop `reel-0N.jpg` (or `.png`/`.webp`) into `assets/media/reel-covers/`; `npm run dev` and `npm run build` run `scripts/reel-covers.mjs` first and optimize it into `src/assets/reels/`. Commit the result, because `assets/` is git-ignored and Netlify never sees it.
+The Instagram covers (reels 01, 03–06; reel 02 uses a frame of its own video) were fetched from each reel's public `og:image` and are committed as `src/assets/reels/reel-01.jpg … reel-06.jpg` (360 px wide, which is all Instagram serves). To replace one with a sharper image, drop `reel-0N.jpg` (or `.png`/`.webp`) into `assets/media/reel-covers/`; `npm run dev` and `npm run build` run `scripts/reel-covers.mjs` first and optimize it into `src/assets/reels/`. Commit the result, because `assets/` is git-ignored and Netlify never sees it.
 
 ## Tooling
 

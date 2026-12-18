@@ -8,7 +8,7 @@ const DIR = 'assets/media/reel-covers';
 if (existsSync(DIR)) {
   for (const f of readdirSync(DIR)) {
     const m = /^reel-(\d{2})\.(jpe?g|png|webp)$/i.exec(f);
-    if (!m) continue;
+    if (!m || m[1] === '02') continue; // reel 02 uses the NLFRC video frame
     const to = `src/assets/reels/reel-${m[1]}.jpg`;
     await sharp(path.join(DIR, f)).rotate().resize({ width: 720, withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toFile(to);
     console.log('reel cover', f, '->', to);

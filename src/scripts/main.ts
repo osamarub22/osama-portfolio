@@ -24,22 +24,63 @@ if (!reduce) {
 const nav = $('#nav')!;
 const menuBtn = $<HTMLButtonElement>('#menu-btn')!;
 const menuPanel = $('#menu-panel')!;
-const setMenu = (open: boolean) => {
-  menuPanel.classList.toggle('open', open);
-  menuBtn.setAttribute('aria-expanded', String(open));
-  menuBtn.textContent = open ? 'Close' : 'Menu';
-  open ? lenis?.stop() : lenis?.start();
-  document.documentElement.style.overflow = open ? 'hidden' : '';
+const menuLinks = $$('[data-menu-link]', menuPanel);
+const root = document.documentElement;
+let menuIsOpen = false;
+let menuTl: gsap.core.Timeline | null = null;
+
+/* open: panel clips in from the top, links rise in with a stagger. close: the same timeline in reverse.
+   reduced motion: a simple opacity fade. The Menu/Close label and icon morph is driven by aria-expanded in CSS. */
+const buildMenuTl = () => {
+  menuTl?.kill();
+  gsap.set([menuPanel, ...menuLinks], { clearProps: 'all' });
+  menuTl = gsap.timeline({
+    paused: true,
+    defaults: { ease: 'power3.out' },
+    onReverseComplete: () => { menuPanel.classList.remove('open', 'closing'); },
+  });
+  if (reduce) {
+    menuTl.fromTo(menuPanel, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'none' });
+  } else {
+    menuTl
+      .fromTo(menuPanel, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.7, ease: 'expo.inOut' }, 0)
+      .fromTo(menuLinks, { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: 'power3.out' }, 0.25);
+  }
 };
-menuBtn.addEventListener('click', () => setMenu(!menuPanel.classList.contains('open')));
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuPanel.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+const setMenu = (open: boolean, immediate = false) => {
+  if (open === menuIsOpen) return;
+  menuIsOpen = open;
+  menuBtn.setAttribute('aria-expanded', String(open));
+  /* scroll lock */
+  open ? lenis?.stop() : lenis?.start();
+  root.style.overflow = open ? 'hidden' : '';
+  document.body.style.overflow = open ? 'hidden' : '';
+  if (!menuTl) buildMenuTl();
+  if (open) {
+    menuPanel.classList.remove('closing');
+    menuPanel.classList.add('open');
+    menuTl!.timeScale(1).play();
+    menuLinks[0]?.focus({ preventScroll: true });
+  } else if (immediate) {
+    menuTl!.progress(0).pause();
+    menuPanel.classList.remove('open', 'closing');
+  } else {
+    menuPanel.classList.add('closing');
+    menuTl!.timeScale(1.4).reverse();
+  }
+};
+menuBtn.addEventListener('click', () => setMenu(!menuIsOpen));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuIsOpen) { setMenu(false); menuBtn.focus(); } });
+/* leaving the mobile layout while open: close without animation */
+matchMedia('(min-width: 1000px)').addEventListener('change', (e) => { if (e.matches) setMenu(false, true); });
 
 document.addEventListener('click', (e) => {
   const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
   if (!a || a.getAttribute('href') === '#') return;
   const target = $(a.getAttribute('href')!);
   if (!target) return;
-  if (menuPanel.classList.contains('open')) setMenu(false);
+  if (menuIsOpen) setMenu(false);
   if (lenis) {
     e.preventDefault();
     lenis.scrollTo(target, { duration: 1.5, offset: 0, easing: (t) => 1 - Math.pow(1 - t, 4) });
