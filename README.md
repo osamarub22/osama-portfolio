@@ -93,7 +93,7 @@ The Zaytouna wordmark in `Zaytouna JUMP CUT.pdf` is outlined (no font is embedde
 
 ## Reel covers
 
-The Instagram covers (reels 01, 03–06; reel 02 uses a frame of its own video) were fetched from each reel's public `og:image` and are committed as `src/assets/reels/reel-01.jpg … reel-06.jpg` (360 px wide, which is all Instagram serves). To replace one with a sharper image, drop `reel-0N.jpg` (or `.png`/`.webp`) into `assets/media/reel-covers/`; `npm run dev` and `npm run build` run `scripts/reel-covers.mjs` first and optimize it into `src/assets/reels/`. Commit the result, because `assets/` is git-ignored and Netlify never sees it.
+The Instagram covers (reels 03–06; the NLFRC reel uses a frame of its own video) were fetched from each reel's public `og:image` and are committed as `src/assets/reels/reel-03.jpg … reel-06.jpg` (360 px wide, which is all Instagram serves). To replace one with a sharper image, drop `reel-0N.jpg` (or `.png`/`.webp`) into `assets/media/reel-covers/`; `npm run dev` and `npm run build` run `scripts/reel-covers.mjs` first and optimize it into `src/assets/reels/`. Commit the result, because `assets/` is git-ignored and Netlify never sees it.
 
 ## Tooling
 

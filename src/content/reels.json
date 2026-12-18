@@ -1,19 +1,8 @@
 [
   {
-    "id": "ig-01",
-    "title": "Reel 01",
-    "order": 1,
-    "thumbnail": "../assets/reels/reel-01.jpg",
-    "thumbnailAlt": "Frame from reel 01",
-    "file": "/media/reels/reel-01.mp4",
-    "poster": "/media/reels/reel-01-poster.jpg",
-    "instagram": "https://www.instagram.com/reel/Df5CHyqqBaP/",
-    "todo": "Add a real title and client."
-  },
-  {
     "id": "nlfrc-nirt",
     "title": "NLFRC · NIRT",
-    "order": 2,
+    "order": 1,
     "thumbnail": "../assets/reels/nlfrc-nirt.jpg",
     "thumbnailAlt": "Frame from the NLFRC · NIRT recap",
     "file": "/media/videos/nlfrc-nirt.mp4",
@@ -24,7 +13,7 @@
   {
     "id": "ig-03",
     "title": "Reel 03",
-    "order": 3,
+    "order": 2,
     "thumbnail": "../assets/reels/reel-03.jpg",
     "thumbnailAlt": "Frame from reel 03",
     "file": "/media/reels/reel-03.mp4",
@@ -35,7 +24,7 @@
   {
     "id": "ig-04",
     "title": "Reel 04",
-    "order": 4,
+    "order": 3,
     "thumbnail": "../assets/reels/reel-04.jpg",
     "thumbnailAlt": "Frame from reel 04",
     "file": "/media/reels/reel-04.mp4",
@@ -46,7 +35,7 @@
   {
     "id": "ig-05",
     "title": "Reel 05",
-    "order": 5,
+    "order": 4,
     "thumbnail": "../assets/reels/reel-05.jpg",
     "thumbnailAlt": "Frame from reel 05",
     "file": "/media/reels/reel-05.mp4",
@@ -57,7 +46,7 @@
   {
     "id": "ig-06",
     "title": "Reel 06",
-    "order": 6,
+    "order": 5,
     "thumbnail": "../assets/reels/reel-06.jpg",
     "thumbnailAlt": "Frame from reel 06",
     "file": "/media/reels/reel-06.mp4",
@@ -71,7 +60,7 @@
     "preview": "alrayyan-tower",
     "thumbnail": "../assets/reels/alrayyan-tower.jpg",
     "thumbnailAlt": "Frame from the Al Rayyan Tower video",
-    "order": 7,
+    "order": 6,
     "file": "/media/videos/alrayyan-tower.mp4",
     "poster": "/media/videos/alrayyan-tower-poster.jpg"
   },
@@ -81,7 +70,7 @@
     "preview": "nqla",
     "thumbnail": "../assets/reels/nqla.jpg",
     "thumbnailAlt": "Frame from the NQLA video",
-    "order": 8,
+    "order": 7,
     "file": "/media/videos/nqla.mp4",
     "poster": "/media/videos/nqla-poster.jpg"
   }

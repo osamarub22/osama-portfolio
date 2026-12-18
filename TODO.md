@@ -5,7 +5,7 @@ Nothing below has been invented; each item is left blank or marked in the JSON `
 ## Needs the owner
 - [ ] **Zaytouna wordmark font** — the PDF only has outlines, so Cormorant Garamond is a visual match, not the original. Swap in the real woff2 if you have it (README → Display font).
 - [ ] **GitHub repo URLs** for *AI-Powered Task Assignment System* and *Global Weather Data Analysis* (`aiProjects.json`). Until set, their GitHub button links to https://github.com/osamarub22.
-- [ ] **Reels** (`reels.json`): real titles and client names. All reels now play locally from `public/media/reels/` (reel 02 is `public/media/videos/nlfrc-nirt.mp4`). Covers for 01, 03–06 are the public Instagram covers (360 px); for sharper ones drop `reel-01.jpg`, `reel-03.jpg … reel-06.jpg` into `assets/media/reel-covers/` and rebuild (README → Reel covers).
+- [ ] **Reels** (`reels.json`): real titles and client names. All reels now play locally from `public/media/reels/` (reel 02 is `public/media/videos/nlfrc-nirt.mp4`). Covers for 03–06 are the public Instagram covers (360 px); for sharper ones drop `reel-03.jpg … reel-06.jpg` into `assets/media/reel-covers/` and rebuild (README → Reel covers).
 - [x] **Local videos** now play in full with sound (`public/media/videos/*.mp4`, 720p, ≤10 MB each). Titles still come from file names — please confirm:
   - `AlRayyan_Tower.mp4` → "Al Rayyan Tower"
   - `NLFRC_NIRT.mp4` → "NLFRC · NIRT"

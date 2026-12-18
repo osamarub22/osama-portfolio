@@ -57,22 +57,23 @@ console.log('# desktop');
   ok(await page.locator('#lb-stage video').count() === 1, 'reel 01 plays in <video>');
   ok(await page.locator('iframe').count() === 0, 'no iframe in the page');
   const total = await page.locator('.reel-card').count();
-  ok(total === 8, 'eight reel cards (NLFRC once): ' + total);
-  await page.keyboard.press('ArrowRight');
-  ok((await page.textContent('#lb-count')).startsWith('02 / 08'), 'reel next -> 02');
-  ok((await page.getAttribute('#lb-stage video', 'src')) === '/media/videos/nlfrc-nirt.mp4', 'reel 02 is the local NLFRC file');
-  ok((await page.getAttribute('#lb-stage video', 'poster')).includes('nlfrc-nirt-poster'), 'reel 02 uses the NLFRC poster');
+  ok(total === 7, 'seven reel cards (NLFRC and NQLA once each): ' + total);
+  ok((await page.getAttribute('#lb-stage video', 'src')) === '/media/videos/nlfrc-nirt.mp4', 'reel 01 is the local NLFRC file');
+  ok((await page.getAttribute('#lb-stage video', 'poster')).includes('nlfrc-nirt-poster'), 'reel 01 uses the NLFRC poster');
   for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
-  ok((await page.textContent('#lb-count')).startsWith('06 / 08'), 'reel 06');
-  ok((await page.getAttribute('#lb-stage video', 'src')) === '/media/reels/reel-06.mp4', 'reel 06 plays the local file');
+  ok((await page.textContent('#lb-count')).startsWith('05 / 07'), 'reel 05');
+  ok((await page.getAttribute('#lb-stage video', 'src')) === '/media/reels/reel-06.mp4', 'reel 05 plays the local Wadi Rum file');
   await page.waitForFunction(() => document.querySelector('#lb-stage video')?.readyState >= 2, null, { timeout: 8000 }).catch(() => {});
-  ok(await page.evaluate(() => document.querySelector('#lb-stage video').readyState >= 2 && !document.querySelector('#lb-stage video').error), 'reel 06 video loads');
+  ok(await page.evaluate(() => document.querySelector('#lb-stage video').readyState >= 2 && !document.querySelector('#lb-stage video').error), 'Wadi Rum video loads');
+  await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
+  ok((await page.getAttribute('#lb-stage video', 'src')) === '/media/videos/nqla.mp4', 'last card is NQLA (full video, once)');
+  ok(await page.locator('.reel-card[data-file="/media/reels/reel-01.mp4"]').count() === 0, 'duplicate reel removed');
   await page.keyboard.press('Escape');
 
   // hover preview
-  await page.locator('.reel-card').nth(7).scrollIntoViewIfNeeded();
+  await page.locator('.reel-card').nth(6).scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
-  await page.locator('.reel-card').nth(7).hover({ force: true });
+  await page.locator('.reel-card').nth(6).hover({ force: true });
   await page.waitForTimeout(700);
   ok(await page.evaluate(() => !!document.querySelector('[data-preview-video][src]')), 'hover loads preview video');
 
